@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UMBRAL 26 — Instituto habitado</title><style>*{box-sizing:border-box}body{margin:0;background:#0d141d;color:#d9e4ed;font:14px system-ui;overflow:hidden}canvas{display:block}#ui{position:absolute;inset:0;pointer-events:none;padding:18px}#hud{display:flex;justify-content:space-between;font:12px monospace}#cross{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:white}#hint{position:absolute;top:55%;width:100%;text-align:center;left:0;text-shadow:0 1px 5px black}#menu{position:absolute;inset:0;display:grid;place-items:center;background:#0c1520f2;z-index:5}#menu>div{max-width:580px;padding:30px}h1{font-size:55px;font-weight:300;letter-spacing:.22em;margin:10px 0}button,select{background:#223746;color:#e5edf5;border:1px solid #71899d;padding:12px;font:inherit;cursor:pointer}#plan{position:absolute;right:18px;top:45px;width:min(400px,90vw);background:#101a24eF;border:1px solid #667e91;padding:12px;display:none;pointer-events:auto}#plan svg{width:100%;display:block}#note{line-height:1.65;color:#afc0cf}#error{color:#f0a490}</style><div id="menu"><div><small>ESTACIÓN 07 / RECONSTRUCCIÓN</small><h1>UMBRAL</h1><p>Reconstrucción 26 · Estaciones de trabajo y render por sectores. <span id="assetsStatus">Preparando recursos…</span></p><p id="note">WASD caminar · mouse mirar · espacio saltar · Shift correr · Ctrl agacharse · E abrir/cerrar · Q apertura gradual · M plano · L linterna. Ascensor: E frente a la botonera exterior o dentro de la cabina.</p><select id="quality"><option value="low">Ligera · 720 px</option><option value="medium">Media · 900 px</option></select> <button id="start">Entrar</button><details><summary>Importar modelo GLB local (opcional)</summary><select id="localTarget"><option>telefono</option><option>banco oeste</option><option>banco este</option><option>planta oeste</option><option>planta este</option></select><input id="localModel" type="file" accept=".glb"></details><p id="error"></p></div></div><div id="ui"><div id="hud"><span id="level">NIVEL 00</span><span id="assetHud"></span><span id="fps"></span></div><div id="cross"></div><div id="hint"></div><div id="plan"></div></div><script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UMBRAL 27 — Instituto habitado</title><style>*{box-sizing:border-box}body{margin:0;background:#0d141d;color:#d9e4ed;font:14px system-ui;overflow:hidden}canvas{display:block}#ui{position:absolute;inset:0;pointer-events:none;padding:18px}#hud{display:flex;justify-content:space-between;font:12px monospace}#cross{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:white}#hint{position:absolute;top:55%;width:100%;text-align:center;left:0;text-shadow:0 1px 5px black}#menu{position:absolute;inset:0;display:grid;place-items:center;background:#0c1520f2;z-index:5}#menu>div{max-width:580px;padding:30px}h1{font-size:55px;font-weight:300;letter-spacing:.22em;margin:10px 0}button,select{background:#223746;color:#e5edf5;border:1px solid #71899d;padding:12px;font:inherit;cursor:pointer}#plan{position:absolute;right:18px;top:45px;width:min(400px,90vw);background:#101a24eF;border:1px solid #667e91;padding:12px;display:none;pointer-events:auto}#plan svg{width:100%;display:block}#note{line-height:1.65;color:#afc0cf}#error{color:#f0a490}</style><div id="menu"><div><small>ESTACIÓN 07 / RECONSTRUCCIÓN</small><h1>UMBRAL</h1><p>Reconstrucción 27 · Distribución corregida. <span id="assetsStatus">Preparando recursos…</span></p><p id="note">WASD caminar · mouse mirar · espacio saltar · Shift correr · Ctrl agacharse · E abrir/cerrar · Q apertura gradual · M plano · L linterna. Ascensor: E frente a la botonera exterior o dentro de la cabina.</p><select id="quality"><option value="low">Ligera · 720 px</option><option value="medium">Media · 900 px</option></select> <button id="start">Entrar</button><details><summary>Importar modelo GLB local (opcional)</summary><select id="localTarget"><option>telefono</option><option>banco oeste</option><option>banco este</option><option>planta oeste</option><option>planta este</option></select><input id="localModel" type="file" accept=".glb"></details><p id="error"></p></div></div><div id="ui"><div id="hud"><span id="level">NIVEL 00</span><span id="assetHud"></span><span id="fps"></span></div><div id="cross"></div><div id="hint"></div><div id="plan"></div></div><script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>
 const P={
   "version": "20",
   "units": "m",
@@ -2256,8 +2256,8 @@ function bakedModel(id){
  }
  bakedModels.set(id,out);return out;
 }
-function install(id,level,x,z,rot=0,wallMounted=false,scale=1,collide=true,dy=0){const src=modelBank[id];if(!src)return;let q=bakedModel(id).clone(true);q.visible=true;q.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;}});const b=new THREE.Box3().setFromObject(q),c=b.getCenter(new THREE.Vector3());const root=new THREE.Group();root.add(q);q.position.set(-c.x*scale,wallMounted?0:-b.min.y*scale,-c.z*scale);q.scale.setScalar(scale);root.rotation.y=rot;root.position.set(x,P.levels.find(l=>l.id===level).y+dy,z);groups.get(level).add(root);root.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(root);if(collide&&!wallMounted)roomColliders.push({level,x:bb.min.x,z:bb.min.z,w:bb.max.x-bb.min.x,d:bb.max.z-bb.min.z});placed.push({id,root,level});return root;}
-for(const p of props){let id=p.name==='recepcion'?'desk':p.name==='silla'?'chair':p.name.startsWith('banco')?'bench':p.name==='expendedora'?'vend':p.name==='telefono'?'phone':p.name.startsWith('radiador')?'radiator':'plant';let r=p.name==='recepcion'?Math.PI:p.name.includes('oeste')&&id==='bench'?Math.PI/2:p.name.includes('este')&&id==='bench'?-Math.PI/2:id==='vend'?Math.PI/2:id==='phone'?-Math.PI/2:Math.PI;install(id,0,p.x+p.w/2,p.z+p.d/2,r,id==='phone'||id==='radiator',1,false);}
+function install(id,level,x,z,rot=0,wallMounted=false,scale=1,collide=true,dy=0){const src=modelBank[id];if(!src)return;let q=bakedModel(id).clone(true);q.visible=true;q.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;}});const b=new THREE.Box3().setFromObject(q),c=b.getCenter(new THREE.Vector3());const root=new THREE.Group();root.add(q);q.position.set(-c.x*scale,wallMounted?0:-b.min.y*scale,-c.z*scale);q.scale.setScalar(scale);root.rotation.y=rot;root.position.set(x,P.levels.find(l=>l.id===level).y+dy,z);groups.get(level).add(root);root.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(root);if(collide&&!wallMounted)roomColliders.push({level,x:bb.min.x,z:bb.min.z,w:bb.max.x-bb.min.x,d:bb.max.z-bb.min.z});placed.push({id,root,level,solid:collide&&!wallMounted,bounds:bb});return root;}
+for(const p of props){let id=p.name==='recepcion'?'desk':p.name==='silla'?'chair':p.name.startsWith('banco')?'bench':p.name==='expendedora'?'vend':p.name==='telefono'?'phone':p.name.startsWith('radiador')?'radiator':'plant';let r=p.name==='silla'?0:p.name==='recepcion'?Math.PI:p.name.includes('oeste')&&id==='bench'?Math.PI/2:p.name.includes('este')&&id==='bench'?-Math.PI/2:id==='vend'?Math.PI/2:id==='phone'?-Math.PI/2:Math.PI;install(id,0,p.x+p.w/2,p.z+p.d/2,r,id==='phone'||id==='radiator',1,false);}
 install('clock',0,17,9.65,0,true);install('board',0,12.02,22.4,Math.PI/2,true);install('rack',0,12.15,23.4,Math.PI/2);install('coat',0,21.6,25.3);install('bin',0,12.45,25.4);install('cctv',0,21.9,26,-Math.PI/2,true);install('fire',0,21.9,23.2,-Math.PI/2,true);
 // approved door leaf geometry, attached to original collision hinge; scale only to fit opening.
 for(const o of doorObjects){if(o.d.kind==='blindada')continue;const q=approved.doorPivot.clone(true);q.position.set(0,0,0);q.rotation.set(0,0,0);q.scale.set(o.w/.96,o.hh/2.10,1);o.leaf.clear();o.leaf.add(q);}
@@ -2267,25 +2267,27 @@ for(const l of P.levels)for(const r of l.rooms){
  const w=r.w,d=r.d,left=r.x<10,outer=left?1.05:w-1.05,face=left?Math.PI/2:-Math.PI/2;
  const a=(id,x,z,rot=0,mounted=false,scale=1,collide=true,dy=0)=>roomAsset(l,r,id,x,z,rot,mounted,scale,collide,dy);
  const side=(id,z,scale=1)=>a(id,outer,z,face,false,scale);
- const workstation=(x,z,rot=0,id='crt')=>{
-  a('officeDesk',x,z,rot,false,1.35);
-  const desktop=(name,dx,dz)=>{const q=bakedModel('desktop:'+name).clone(true);const root=new THREE.Group();root.add(q);q.position.set(0,.29,-.32);root.rotation.y=rot;root.position.set(r.x+x+dx*Math.cos(rot)+dz*Math.sin(rot),l.y,r.z+z-dx*Math.sin(rot)+dz*Math.cos(rot));groups.get(l.id).add(root);placed.push({id:name,root,level:l.id});};
-  desktop('crt',-.45,-.19);desktop('keyboard',-.35,.23);desktop('docs',.47,.16);desktop('lamp',.70,-.21);
-  a('chair',x+Math.sin(rot)*1.05,z+Math.cos(rot)*1.05,rot+Math.PI);
+ const workstation=(x,z,rot=0)=>{
+  // Desk drawers and screen face local +Z. Chair faces local +Z too,
+  // so a chair on the desk's +Z side must rotate 180 degrees.
+  a('officeDesk',x,z,rot,false,1.6);
+  const desktop=(name,dx,dz)=>{const q=bakedModel('desktop:'+name).clone(true);const root=new THREE.Group();root.add(q);q.position.set(0,.518,-.32);root.rotation.y=rot;root.position.set(r.x+x+dx*Math.cos(rot)+dz*Math.sin(rot),l.y,r.z+z-dx*Math.sin(rot)+dz*Math.cos(rot));groups.get(l.id).add(root);placed.push({id:name,root,level:l.id});};
+  desktop('crt',-.48,-.24);desktop('keyboard',-.48,.30);desktop('docs',.47,.20);desktop('lamp',.86,-.28);
+  a('chair',x+Math.sin(rot)*1.24,z+Math.cos(rot)*1.24,rot+Math.PI);
  };
  const board=(id='chalkboard')=>a(id,w/2,.22,0,true,1,false);
  switch(r.id){
  case 'G0': case 'U0':
    for(let z=1.15;z<d-.8;z+=1.55)side('shelves',z);
-   a('books',w/2,2.1);a('chair',w/2,3.15);
-   a('books',w/2,d-2);a('chair',w/2,d-3.05,Math.PI);break;
+   a('books',w/2,2.1);a('chair',w/2,3.25,Math.PI);
+   a('books',w/2,d-2);a('chair',w/2,d-3.15,0);break;
  case 'G1': case 'U4':
-   workstation(2.5,2.0,Math.PI/2);workstation(2.5,d-2,Math.PI/2);
-   a('books',5.5,2.0);a('chair',5.5,3.05,Math.PI);a('shelves',1.0,d/2,Math.PI/2);
-   side('cabinet',1.1);side('cabinet',d-1.1);board();break;
+   workstation(left?2.0:w-2.0,2.0,face);workstation(left?2.0:w-2.0,d-2,face);
+   a('books',left?5.9:2.9,1.65);a('chair',left?5.9:2.9,2.8,Math.PI);
+   a('shelves',outer,d/2,face);a('cabinet',w/2,.65,0);a('cabinet',w/2,d-.65,Math.PI);board();break;
  case 'G2': case 'U2':
    workstation(w/2,2.2,0,'officeDesk');side('cabinet',1.2);side('cabinet',3);
-   side('deskphone',d-1.2);a('docs',w/2,d-2.1,Math.PI);board();break;
+   side('cabinet',d-1.2);a('books',w/2,d-2.1,Math.PI);a('chair',w/2,d-3.25,0);board();break;
  case 'G5':
    workstation(w/2,2.0,0);side('cabinet',1.3);side('deskphone',3.2);
    a('console',w/2,d-2,Math.PI);board('board');break;
@@ -2300,15 +2302,15 @@ for(const l of P.levels)for(const r of l.rooms){
    dressingLevel=l.id;telescopeSet(groups.get(l.id),r.x+w/2,l.y,r.z+d-2.5);board();break;
  case 'G3':
    side('lockers',1.5);side('coffee',3.4);side('micro',5.3);
-   a('books',w/2,2.1);a('chair',w/2,3.1);a('chair',w/2,1.05,Math.PI);a('bench',w/2,d-1.1,Math.PI);break;
+   a('books',w/2,2.1);a('chair',w/2,3.25,Math.PI);a('chair',w/2,.95,0);a('bench',w/2,d-1.1,Math.PI);break;
  case 'GB': case 'UB':
    for(let i=0;i<3;i++){a('sink',.55,1.05+i*1.4,Math.PI/2,true,1,false);a('toilet',w-.65,1.05+i*1.4,-Math.PI/2);}
    dressingLevel=l.id;
    for(let i=0;i<3;i++){const zz=r.z+.35+i*1.4;roomBox(groups.get(l.id),r.x+w-.85,l.y+1.05,zz,1.65,2.1,.055,steelSoft);deskFoot(r.x+w-.85,zz,1.65,.055);}
    break;
  case 'U3':
-   for(let i=0;i<2;i++){a('officeDesk',w/2,2.6+i*.82,i?Math.PI:0);}
-   for(let xx of [w/2-.85,w/2+.85]){a('chair',xx,1.55,0);a('chair',xx,4.45,Math.PI);}
+   for(let i=0;i<2;i++){a('officeDesk',w/2,2.6+i*.85,i?Math.PI:0);}
+   for(let xx of [w/2-.48,w/2+.48]){a('chair',xx,1.45,0);a('chair',xx,4.65,Math.PI);}
    side('shelves',1.2);side('docs',d-1.1);board();break;
  case 'B0':
    a('generator',w/2,2.2);a('transformer',w/2,d-2.2,Math.PI);side('cabinet',1.2);break;
@@ -2317,10 +2319,14 @@ for(const l of P.levels)for(const r of l.rooms){
  case 'B2':
    for(let z=2;z<d-1;z+=3)side('labRack',z);
    a('console',w/2,2.3);a('cabinet',w/2,d-2);break;
- case 'B4': a('console',w/2,2.1);a('chair',w/2,3.25);side('cabinet',1.2);break;
- case 'B6': a('chamber',w/2,d/2);a('console',w/2,2.1);break;
+ case 'B4': a('console',w/2,2.1);a('chair',w/2,3.35,Math.PI);side('cabinet',1.2);break;
+ case 'B6': a('chamber',w/2,d*.59);a('console',w/2,1.6);break;
  }
 }
+// Validate floor footprints and doorway approaches; report actual intersections for debugging.
+const layoutIssues=[];
+for(let i=0;i<placed.length;i++){const a=placed[i];if(!a.solid)continue;for(let j=i+1;j<placed.length;j++){const b=placed[j];if(!b.solid||a.level!==b.level)continue;const A=a.bounds,B=b.bounds;let ox=Math.min(A.max.x,B.max.x)-Math.max(A.min.x,B.min.x),oz=Math.min(A.max.z,B.max.z)-Math.max(A.min.z,B.min.z);if(ox>.08&&oz>.08)layoutIssues.push({level:a.level,a:a.id,b:b.id,x:a.root.position.x,z:a.root.position.z,overlap:[ox,oz]});}}
+window.umbralLayoutIssues=layoutIssues;console.table(layoutIssues);
 // Ceiling panels, visible fixtures and functional room signs.
 for(const l of P.levels)for(const r of l.rooms){
  if(['GL','UL','GS','US','B5'].includes(r.id))continue;
