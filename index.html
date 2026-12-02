@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UMBRAL 21 — Instituto habitado</title><style>*{box-sizing:border-box}body{margin:0;background:#0d141d;color:#d9e4ed;font:14px system-ui;overflow:hidden}canvas{display:block}#ui{position:absolute;inset:0;pointer-events:none;padding:18px}#hud{display:flex;justify-content:space-between;font:12px monospace}#cross{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:white}#hint{position:absolute;top:55%;width:100%;text-align:center;left:0;text-shadow:0 1px 5px black}#menu{position:absolute;inset:0;display:grid;place-items:center;background:#0c1520f2;z-index:5}#menu>div{max-width:580px;padding:30px}h1{font-size:55px;font-weight:300;letter-spacing:.22em;margin:10px 0}button,select{background:#223746;color:#e5edf5;border:1px solid #71899d;padding:12px;font:inherit;cursor:pointer}#plan{position:absolute;right:18px;top:45px;width:min(400px,90vw);background:#101a24eF;border:1px solid #667e91;padding:12px;display:none;pointer-events:auto}#plan svg{width:100%;display:block}#note{line-height:1.65;color:#afc0cf}#error{color:#f0a490}</style><div id="menu"><div><small>ESTACIÓN 07 / RECONSTRUCCIÓN</small><h1>UMBRAL</h1><p>Reconstrucción 21 · Ambientación institucional. <span id="assetsStatus">Preparando recursos…</span></p><p id="note">WASD caminar · mouse mirar · espacio saltar · Shift correr · Ctrl agacharse · E abrir/cerrar · Q apertura gradual · M plano · L linterna. Ascensor: E frente a la botonera exterior o dentro de la cabina.</p><select id="quality"><option value="low">Ligera · 480 px</option><option value="medium">Media · 900 px</option></select> <button id="start">Entrar</button><details><summary>Importar modelo GLB local (opcional)</summary><select id="localTarget"><option>telefono</option><option>banco oeste</option><option>banco este</option><option>planta oeste</option><option>planta este</option></select><input id="localModel" type="file" accept=".glb"></details><p id="error"></p></div></div><div id="ui"><div id="hud"><span id="level">NIVEL 00</span><span id="assetHud"></span><span id="fps"></span></div><div id="cross"></div><div id="hint"></div><div id="plan"></div></div><script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UMBRAL 21 — Instituto habitado</title><style>*{box-sizing:border-box}body{margin:0;background:#0d141d;color:#d9e4ed;font:14px system-ui;overflow:hidden}canvas{display:block}#ui{position:absolute;inset:0;pointer-events:none;padding:18px}#hud{display:flex;justify-content:space-between;font:12px monospace}#cross{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:white}#hint{position:absolute;top:55%;width:100%;text-align:center;left:0;text-shadow:0 1px 5px black}#menu{position:absolute;inset:0;display:grid;place-items:center;background:#0c1520f2;z-index:5}#menu>div{max-width:580px;padding:30px}h1{font-size:55px;font-weight:300;letter-spacing:.22em;margin:10px 0}button,select{background:#223746;color:#e5edf5;border:1px solid #71899d;padding:12px;font:inherit;cursor:pointer}#plan{position:absolute;right:18px;top:45px;width:min(400px,90vw);background:#101a24eF;border:1px solid #667e91;padding:12px;display:none;pointer-events:auto}#plan svg{width:100%;display:block}#note{line-height:1.65;color:#afc0cf}#error{color:#f0a490}</style><div id="menu"><div><small>ESTACIÓN 07 / RECONSTRUCCIÓN</small><h1>UMBRAL</h1><p>Reconstrucción 25 · Habitaciones funcionales. <span id="assetsStatus">Preparando recursos…</span></p><p id="note">WASD caminar · mouse mirar · espacio saltar · Shift correr · Ctrl agacharse · E abrir/cerrar · Q apertura gradual · M plano · L linterna. Ascensor: E frente a la botonera exterior o dentro de la cabina.</p><select id="quality"><option value="low">Ligera · 480 px</option><option value="medium">Media · 900 px</option></select> <button id="start">Entrar</button><details><summary>Importar modelo GLB local (opcional)</summary><select id="localTarget"><option>telefono</option><option>banco oeste</option><option>banco este</option><option>planta oeste</option><option>planta este</option></select><input id="localModel" type="file" accept=".glb"></details><p id="error"></p></div></div><div id="ui"><div id="hud"><span id="level">NIVEL 00</span><span id="assetHud"></span><span id="fps"></span></div><div id="cross"></div><div id="hint"></div><div id="plan"></div></div><script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>
 const P={
   "version": "20",
   "units": "m",
@@ -2216,23 +2216,94 @@ function roomDress(lev,room){
 }
 
 const placed=[]; const modelBank={...approved,...lot8,...lot9,...lot10,...lot11,...lot12,blast:lot13.door,cooling:lot13.cooling,chamber};
-function install(id,level,x,z,rot=0,wallMounted=false,scale=1,collide=true,dy=0){const src=modelBank[id];if(!src)return;let q=src.clone(true);q.visible=true;q.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;}});const b=new THREE.Box3().setFromObject(q),c=b.getCenter(new THREE.Vector3());const root=new THREE.Group();root.add(q);q.position.set(-c.x*scale,wallMounted?0:-b.min.y*scale,-c.z*scale);q.scale.setScalar(scale);root.rotation.y=rot;root.position.set(x,P.levels.find(l=>l.id===level).y+dy,z);groups.get(level).add(root);root.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(root);if(collide&&!wallMounted)roomColliders.push({level,x:bb.min.x,z:bb.min.z,w:bb.max.x-bb.min.x,d:bb.max.z-bb.min.z});placed.push({id,root,level});return root;}
+// Bake unchanged static model meshes into indexed buffers by material.
+// Original model bank is retained; animated doors and lift are not baked.
+const bakedModels=new Map();
+function bakedModel(id){
+ if(bakedModels.has(id))return bakedModels.get(id);
+ const src=modelBank[id],out=new THREE.Group(),sets=new Map();src.updateMatrixWorld(true);
+ const inv=src.matrixWorld.clone().invert();
+ src.traverse(o=>{
+  if(!o.isMesh||!o.geometry)return;
+  let p=o.geometry.attributes.position,n=o.geometry.attributes.normal,u=o.geometry.attributes.uv;
+  if(!p)return;
+  const tr=inv.clone().multiply(o.matrixWorld);
+  if(Array.isArray(o.material)||o.material.transparent||!n||!u||o.geometry.groups.some(g=>g.materialIndex>0)){
+   let q=o.clone(false);q.matrix.copy(tr);q.matrixAutoUpdate=false;out.add(q);return;
+  }
+  let key=o.material.uuid,b=sets.get(key);
+  if(!b){b={material:o.material,parts:[],vertices:0,indices:0};sets.set(key,b);}
+  b.parts.push({o,tr});b.vertices+=p.count;b.indices+=o.geometry.index?o.geometry.index.count:p.count;
+ });
+ for(const b of sets.values()){
+  const pos=new Float32Array(b.vertices*3),norm=new Float32Array(b.vertices*3),uv=new Float32Array(b.vertices*2),ix=new Uint32Array(b.indices);
+  let v=0,k=0;const a=new THREE.Vector3(),nm=new THREE.Matrix3();
+  for(const {o,tr} of b.parts){const g=o.geometry,p=g.attributes.position,n=g.attributes.normal,u=g.attributes.uv;nm.getNormalMatrix(tr);
+   for(let j=0;j<p.count;j++){a.fromBufferAttribute(p,j).applyMatrix4(tr).toArray(pos,(v+j)*3);a.fromBufferAttribute(n,j).applyMatrix3(nm).normalize().toArray(norm,(v+j)*3);uv[(v+j)*2]=u.getX(j);uv[(v+j)*2+1]=u.getY(j);}
+   for(let j=0;j<(g.index?g.index.count:p.count);j++)ix[k++]=v+(g.index?g.index.getX(j):j);v+=p.count;
+  }
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(norm,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setIndex(new THREE.BufferAttribute(b.vertices<=65535?new Uint16Array(ix):ix,1));g.computeBoundingSphere();out.add(new THREE.Mesh(g,b.material));
+ }
+ bakedModels.set(id,out);return out;
+}
+function install(id,level,x,z,rot=0,wallMounted=false,scale=1,collide=true,dy=0){const src=modelBank[id];if(!src)return;let q=bakedModel(id).clone(true);q.visible=true;q.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;}});const b=new THREE.Box3().setFromObject(q),c=b.getCenter(new THREE.Vector3());const root=new THREE.Group();root.add(q);q.position.set(-c.x*scale,wallMounted?0:-b.min.y*scale,-c.z*scale);q.scale.setScalar(scale);root.rotation.y=rot;root.position.set(x,P.levels.find(l=>l.id===level).y+dy,z);groups.get(level).add(root);root.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(root);if(collide&&!wallMounted)roomColliders.push({level,x:bb.min.x,z:bb.min.z,w:bb.max.x-bb.min.x,d:bb.max.z-bb.min.z});placed.push({id,root,level});return root;}
 for(const p of props){let id=p.name==='recepcion'?'desk':p.name==='silla'?'chair':p.name.startsWith('banco')?'bench':p.name==='expendedora'?'vend':p.name==='telefono'?'phone':p.name.startsWith('radiador')?'radiator':'plant';let r=p.name==='recepcion'?Math.PI:p.name.includes('oeste')&&id==='bench'?Math.PI/2:p.name.includes('este')&&id==='bench'?-Math.PI/2:id==='vend'?Math.PI/2:id==='phone'?-Math.PI/2:Math.PI;install(id,0,p.x+p.w/2,p.z+p.d/2,r,id==='phone'||id==='radiator',1,false);}
 install('clock',0,17,9.65,0,true);install('board',0,12.02,22.4,Math.PI/2,true);install('rack',0,12.15,23.4,Math.PI/2);install('coat',0,21.6,25.3);install('bin',0,12.45,25.4);install('cctv',0,21.9,26,-Math.PI/2,true);install('fire',0,21.9,23.2,-Math.PI/2,true);
 // approved door leaf geometry, attached to original collision hinge; scale only to fit opening.
 for(const o of doorObjects){if(o.d.kind==='blindada')continue;const q=approved.doorPivot.clone(true);q.position.set(0,0,0);q.rotation.set(0,0,0);q.scale.set(o.w/.96,o.hh/2.10,1);o.leaf.clear();o.leaf.add(q);}
 function roomAsset(l,r,id,dx,dz,rot=0,mounted=false,scale=1,collide=true,dy=0){return install(id,l.id,r.x+dx,r.z+dz,rot,mounted,scale,collide,dy);}
-for(const l of P.levels)for(const r of l.rooms){const a=(...args)=>roomAsset(l,r,...args),w=r.w,d=r.d;
-if(['G0','U0'].includes(r.id)){for(let j=0;j<3;j++)a('shelves',1.0,1.7+j*2.1,Math.PI/2);a('books',w/2,d/2);}
-if(['G1','G2','G5','U2','U4','U5'].includes(r.id)){a('officeDesk',w/2,2.6,0);a('chair',w/2,1.75,0);a('crt',w/2,d-2.2,0);a('cabinet',1.1,d-1.1,Math.PI/2);a('chalkboard',w/2,.18,0,true);}
-if(['G4','B3','U1'].includes(r.id)){a('interferometer',w/2,2.6);a('scope',w/2,d-2.5);a('labRack',1.0,d/2,Math.PI/2);a('pump',w-1.4,d-1.3);}
-if(r.id==='G3'){a('lockers',w/2,1.0);a('coffee',w/2,d-2.0);a('micro',w/2+1.5,d-2.0);}
-if(['GB','UB'].includes(r.id)){a('sink',1.2,.5,0,true,1,false);a('toilet',w-1.2,1.0);}
-if(r.id==='U3'){a('officeDesk',w/2,d/2);a('shelves',1.0,1.5,Math.PI/2);}
-if(r.id==='B0'){a('generator',w/2,2.7);a('transformer',w/2,d-2.0);}
-if(r.id==='B1'){a('cooling',w/2,2.5);a('valves',w/2,.35,0,true);}
-if(r.id==='B4'){a('console',w/2,d/2);}
-if(r.id==='B6'){a('chamber',w/2,d/2,0,false,1,true);}
+// Room-specific layout: original assets, facing the occupied aisle, not the walls.
+for(const l of P.levels)for(const r of l.rooms){
+ const w=r.w,d=r.d,left=r.x<10,outer=left?1.05:w-1.05,face=left?Math.PI/2:-Math.PI/2;
+ const a=(id,x,z,rot=0,mounted=false,scale=1,collide=true,dy=0)=>roomAsset(l,r,id,x,z,rot,mounted,scale,collide,dy);
+ const side=(id,z,scale=1)=>a(id,outer,z,face,false,scale);
+ const workstation=(x,z,rot=0,id='crt')=>{a(id,x,z,rot);a('chair',x+Math.sin(rot)*.95,z+Math.cos(rot)*.95,rot);};
+ const board=(id='chalkboard')=>a(id,w/2,.22,0,true,1,false);
+ switch(r.id){
+ case 'G0': case 'U0':
+   for(let z=1.15;z<d-.8;z+=1.55)side('shelves',z);
+   a('books',w/2,2.1);a('chair',w/2,3.15);
+   a('books',w/2,d-2);a('chair',w/2,d-3.05,Math.PI);break;
+ case 'G1': case 'U4':
+   workstation(w/2,2.0,0);workstation(w/2,d-2,Math.PI,'keyboard');
+   side('cabinet',1.1);side('cabinet',d-1.1);side('docs',d/2);board();break;
+ case 'G2': case 'U2':
+   workstation(w/2,2.2,0,'officeDesk');side('cabinet',1.2);side('cabinet',3);
+   side('deskphone',d-1.2);a('docs',w/2,d-2.1,Math.PI);board();break;
+ case 'G5':
+   workstation(w/2,2.0,0);side('cabinet',1.3);side('deskphone',3.2);
+   a('console',w/2,d-2,Math.PI);board('board');break;
+ case 'U5':
+   workstation(w/2,2.0,0);side('labRack',1.4);side('scope',3.3);
+   a('console',w/2,d-2,Math.PI);board();break;
+ case 'G4': case 'B3':
+   a('optical',w/2,2.1);side('scope',1.15);side('supply',3.1);side('pump',d-1.3);
+   side('labRack',d-3.2);a('interferometer',w/2,d-3.3);board();break;
+ case 'U1':
+   workstation(w/2,2.1,0);side('shelves',1.2);side('docs',d-1.1);
+   dressingLevel=l.id;telescopeSet(groups.get(l.id),r.x+w/2,l.y,r.z+d-2.5);board();break;
+ case 'G3':
+   side('lockers',1.5);side('coffee',3.4);side('micro',5.3);
+   a('books',w/2,2.1);a('chair',w/2,3.1);a('chair',w/2,1.05,Math.PI);a('bench',w/2,d-1.1,Math.PI);break;
+ case 'GB': case 'UB':
+   for(let i=0;i<3;i++){a('sink',.55,1.05+i*1.4,Math.PI/2,true,1,false);a('toilet',w-.65,1.05+i*1.4,-Math.PI/2);}
+   dressingLevel=l.id;
+   for(let i=0;i<3;i++){const zz=r.z+.35+i*1.4;roomBox(groups.get(l.id),r.x+w-.85,l.y+1.05,zz,1.65,2.1,.055,steelSoft);deskFoot(r.x+w-.85,zz,1.65,.055);}
+   break;
+ case 'U3':
+   for(let i=0;i<2;i++){a('officeDesk',w/2,2.6+i*.82,i?Math.PI:0);}
+   for(let xx of [w/2-.85,w/2+.85]){a('chair',xx,1.55,0);a('chair',xx,4.45,Math.PI);}
+   side('shelves',1.2);side('docs',d-1.1);board();break;
+ case 'B0':
+   a('generator',w/2,2.2);a('transformer',w/2,d-2.2,Math.PI);side('cabinet',1.2);break;
+ case 'B1':
+   a('cooling',w/2,2.5);a('valves',w/2,.35,0,true);side('labRack',d-1.3);break;
+ case 'B2':
+   for(let z=2;z<d-1;z+=3)side('labRack',z);
+   a('console',w/2,2.3);a('cabinet',w/2,d-2);break;
+ case 'B4': a('console',w/2,2.1);a('chair',w/2,3.25);side('cabinet',1.2);break;
+ case 'B6': a('chamber',w/2,d/2);a('console',w/2,2.1);break;
+ }
 }
 // Mount approved cabin interior geometry into the existing two-level lift controller; original landing leaves remain operational.
 // The original map lift controller is retained for this integration test.
@@ -2245,5 +2316,5 @@ function support(px,pz){if(base===-1)return -8.8;let r=P.stairs.find(r=>inRect(p
 function resize(){let cap=$('quality').value==='low'?480:900;let scale=Math.min(1,cap/innerWidth,cap*.75/innerHeight);renderer.setSize(Math.round(innerWidth*scale),Math.round(innerHeight*scale),false);renderer.domElement.style.width=innerWidth+'px';renderer.domElement.style.height=innerHeight+'px';camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}resize();window.addEventListener('resize',resize);$('quality').onchange=resize;
 function lock(){renderer.domElement.requestPointerLock?.()}$('start').onclick=()=>{$('menu').style.display='none';running=true;lock()};renderer.domElement.onclick=()=>{if(running)lock()};document.addEventListener('mousemove',e=>{if(document.pointerLockElement===renderer.domElement){yaw-=e.movementX*.0023;pitch=Math.max(-1.35,Math.min(1.35,pitch-e.movementY*.0023))}});window.addEventListener('blur',()=>keys={});function targetDoor(){let best=null,bd=1.9;for(let o of doorObjects){if(o.lev!==current())continue;let cx=(o.d.segment[0]+o.d.segment[2])/2,cz=(o.d.segment[1]+o.d.segment[3])/2,dx=cx-x,dz=cz-z,dd=Math.hypot(dx,dz);if(dd<bd&&(-Math.sin(yaw)*dx-Math.cos(yaw)*dz)/Math.max(.01,dd)>.35){best=o;bd=dd}}return best}function insideCab(){return current()<=0&&x>cab.x+.18&&x<cab.x+cab.w-.18&&z>cab.z+.18&&z<cab.z+cab.d-.18}function elevatorNear(){return current()<=0&&Math.hypot(x-(cab.x+cab.w/2),z-(cab.z+cab.d))<1.65&&z>=cab.z+cab.d-.15}function liftAction(){let l=lifts.get(current());if(insideCab()){travel=4;travelTo=base===-1?0:-1;l.target=0;v=0;return true}if(elevatorNear()){l.target=1;return true}return false}document.addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.repeat)return;if(e.code==='KeyM'){showPlan=!showPlan;$('plan').style.display=showPlan?'block':'none'}if(e.code==='KeyL'){flash=!flash;torch.visible=flash}if(e.code==='KeyE'||e.code==='KeyQ'){if(travel)return;if(e.code==='KeyE'&&liftAction())return;let o=targetDoor();if(o){o.target=Math.abs(o.target)>.1?0:o.sign*(e.code==='KeyQ'?.55:Math.PI/2)}}if(e.code==='Space'&&grounded){v=4.8;grounded=false}});document.addEventListener('keyup',e=>keys[e.code]=false);
 function plan(){let l=P.levels.find(l=>l.id===current());let s=`<small>${l.name} · metros</small><svg viewBox="-1 -1 36 33" xmlns="http://www.w3.org/2000/svg"><rect width="34" height="28" fill="#485969"/>`;for(let r of l.rooms)s+=`<rect x="${r.x}" y="${r.z}" width="${r.w}" height="${r.d}" fill="#293946"/><text x="${r.x+r.w/2}" y="${r.z+r.d/2}" fill="#d0dce4" font-size=".61" text-anchor="middle">${r.name}</text>`;if(l.id===1){let r=P.upperVoid;s+=`<rect x="${r.x}" y="${r.z}" width="${r.w}" height="${r.d}" fill="#0b131c" stroke="#8fa8ba" stroke-width=".07"/><text x="${r.x+r.w/2}" y="${r.z+r.d/2}" fill="#b7c8d6" font-size=".65" text-anchor="middle">VACÍO</text>`;}for(let w of l.walls)s+=`<path d="M${w[0]} ${w[1]} L${w[2]} ${w[3]}" stroke="#a6bbc9" stroke-width=".13"/>`;for(let d of l.doors)s+=`<path d="M${d.segment[0]} ${d.segment[1]} L${d.segment[2]} ${d.segment[3]}" stroke="${d.kind==='vano'?'#92c5b6':'#d2b48d'}" stroke-width=".17"/>`;s+=`<circle cx="${x}" cy="${z}" r=".28" fill="#a2e4c6"/></svg>`;$('plan').innerHTML=s}
-let frames=0,stamp=performance.now();function loop(now){requestAnimationFrame(loop);if(!running){last=now;return}if(now-lastRender<32)return;lastRender=now;let dt=Math.min(.065,(now-last)/1000||.033);last=now;yaw+=((keys.ArrowLeft?1:0)-(keys.ArrowRight?1:0))*dt*1.5;pitch=Math.max(-1.3,Math.min(1.3,pitch+((keys.ArrowUp?1:0)-(keys.ArrowDown?1:0))*dt));let f=(keys.KeyW?1:0)-(keys.KeyS?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0),speed=(keys.ShiftLeft?4.6:keys.ControlLeft?1.6:2.8)*dt/Math.max(1,Math.hypot(f,s)),dx=(-Math.sin(yaw)*f+Math.cos(yaw)*s)*speed,dz=(-Math.cos(yaw)*f-Math.sin(yaw)*s)*speed;if(travel){dx=dz=0;travel=Math.max(0,travel-dt);if(!travel){base=travelTo;feet=base===-1?-8.8:0;x=cab.x+cab.w/2;z=cab.z+cab.d/2;v=0;grounded=true;lifts.get(base).target=1}}for(let [id,l] of lifts){l.open+=Math.sign(l.target-l.open)*Math.min(Math.abs(l.target-l.open),dt*1.3);l.a.position.x=cab.x+.85-.69*l.open;l.b.position.x=cab.x+1.55+.69*l.open}let prev=feet;if(!blocked(x+dx,z))x+=dx;if(!blocked(x,z+dz))z+=dz;let ground=support(x,z);if(grounded&&ground>=feet-.25&&ground<=feet+.35){feet=ground;v=0}else{v-=9.81*dt;feet+=v*dt;if(feet<=ground&&v<=0){feet=ground;v=0;grounded=true}else grounded=false}for(let o of doorObjects){let delta=o.target-o.angle;if(Math.abs(delta)>.001){let next=o.angle+Math.sign(delta)*Math.min(Math.abs(delta),dt*(Math.abs(o.target)<.7?.65:1.8));let th=o.ang-next;if(o.lev!==current()||pointSeg(x,z,[o.x,o.z,o.x+o.w*Math.cos(th),o.z+o.w*Math.sin(th)])>radius+.07){o.angle=next;o.leaf.rotation.y=next}}}for(let [id,g] of groups)g.visible=base===-1?id===-1:id>=0;camera.position.set(x,feet+(keys.ControlLeft?1.1:1.65),z);camera.rotation.set(pitch,yaw,0);let o=targetDoor();$('hint').textContent=travel?'ASCENSOR EN MOVIMIENTO…':insideCab()?'E · '+(base===-1?'Subir a planta baja':'Bajar al subterráneo'):elevatorNear()?'E · llamar / abrir ascensor':o?'E · '+(o.target?'Cerrar ':'Abrir ')+o.d.name+'  |  Q · entreabrir':'';$('level').textContent='NIVEL '+(current()===-1?'−01':current()===1?'01':'00');if(showPlan&&frames%10===0)plan();renderer.render(scene,camera);frames++;if(now-stamp>1000){$('fps').textContent=Math.round(frames*1000/(now-stamp))+' FPS';frames=0;stamp=now}}requestAnimationFrame(loop);
+let frames=0,stamp=performance.now();function loop(now){requestAnimationFrame(loop);if(!running){last=now;return}if(now-lastRender<32)return;lastRender=now;let dt=Math.min(.15,(now-last)/1000||.033);last=now;yaw+=((keys.ArrowLeft?1:0)-(keys.ArrowRight?1:0))*dt*1.5;pitch=Math.max(-1.3,Math.min(1.3,pitch+((keys.ArrowUp?1:0)-(keys.ArrowDown?1:0))*dt));let f=(keys.KeyW?1:0)-(keys.KeyS?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0),speed=(keys.ShiftLeft?4.6:keys.ControlLeft?1.6:2.8)*dt/Math.max(1,Math.hypot(f,s)),dx=(-Math.sin(yaw)*f+Math.cos(yaw)*s)*speed,dz=(-Math.cos(yaw)*f-Math.sin(yaw)*s)*speed;if(travel){dx=dz=0;travel=Math.max(0,travel-dt);if(!travel){base=travelTo;feet=base===-1?-8.8:0;x=cab.x+cab.w/2;z=cab.z+cab.d/2;v=0;grounded=true;lifts.get(base).target=1}}for(let [id,l] of lifts){l.open+=Math.sign(l.target-l.open)*Math.min(Math.abs(l.target-l.open),dt*1.3);l.a.position.x=cab.x+.85-.69*l.open;l.b.position.x=cab.x+1.55+.69*l.open}let prev=feet;let steps=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.12));for(let j=0;j<steps;j++){if(!blocked(x+dx/steps,z))x+=dx/steps;if(!blocked(x,z+dz/steps))z+=dz/steps;}let ground=support(x,z);if(grounded&&ground>=feet-.25&&ground<=feet+.35){feet=ground;v=0}else{v-=9.81*dt;feet+=v*dt;if(feet<=ground&&v<=0){feet=ground;v=0;grounded=true}else grounded=false}for(let o of doorObjects){let delta=o.target-o.angle;if(Math.abs(delta)>.001){let next=o.angle+Math.sign(delta)*Math.min(Math.abs(delta),dt*(Math.abs(o.target)<.7?.65:1.8));let th=o.ang-next;if(o.lev!==current()||pointSeg(x,z,[o.x,o.z,o.x+o.w*Math.cos(th),o.z+o.w*Math.sin(th)])>radius+.07){o.angle=next;o.leaf.rotation.y=next}}}for(let [id,g] of groups)g.visible=base===-1?id===-1:id>=0;camera.position.set(x,feet+(keys.ControlLeft?1.1:1.65),z);camera.rotation.set(pitch,yaw,0);let o=targetDoor();$('hint').textContent=travel?'ASCENSOR EN MOVIMIENTO…':insideCab()?'E · '+(base===-1?'Subir a planta baja':'Bajar al subterráneo'):elevatorNear()?'E · llamar / abrir ascensor':o?'E · '+(o.target?'Cerrar ':'Abrir ')+o.d.name+'  |  Q · entreabrir':'';$('level').textContent='NIVEL '+(current()===-1?'−01':current()===1?'01':'00');if(showPlan&&frames%10===0)plan();for(const p of placed){const dist=Math.hypot(p.root.position.x-x,p.root.position.z-z);p.root.visible=(base===-1?p.level===-1:p.level>=0)&&dist<17;}renderer.render(scene,camera);frames++;if(now-stamp>1000){$('fps').textContent=Math.round(frames*1000/(now-stamp))+' FPS · '+renderer.info.render.calls+' llamadas · '+Math.round(renderer.info.render.triangles/1000)+'k tris';frames=0;stamp=now}}requestAnimationFrame(loop);
 </script></html>
