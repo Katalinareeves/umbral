@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UMBRAL 27 — Instituto habitado</title><style>*{box-sizing:border-box}body{margin:0;background:#0d141d;color:#d9e4ed;font:14px system-ui;overflow:hidden}canvas{display:block}#ui{position:absolute;inset:0;pointer-events:none;padding:18px}#hud{display:flex;justify-content:space-between;font:12px monospace}#cross{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:white}#hint{position:absolute;top:55%;width:100%;text-align:center;left:0;text-shadow:0 1px 5px black}#menu{position:absolute;inset:0;display:grid;place-items:center;background:#0c1520f2;z-index:5}#menu>div{max-width:580px;padding:30px}h1{font-size:55px;font-weight:300;letter-spacing:.22em;margin:10px 0}button,select{background:#223746;color:#e5edf5;border:1px solid #71899d;padding:12px;font:inherit;cursor:pointer}#plan{position:absolute;right:18px;top:45px;width:min(400px,90vw);background:#101a24eF;border:1px solid #667e91;padding:12px;display:none;pointer-events:auto}#plan svg{width:100%;display:block}#note{line-height:1.65;color:#afc0cf}#error{color:#f0a490}</style><div id="menu"><div><small>ESTACIÓN 07 / RECONSTRUCCIÓN</small><h1>UMBRAL</h1><p>Reconstrucción 27 · Distribución corregida. <span id="assetsStatus">Preparando recursos…</span></p><p id="note">WASD caminar · mouse mirar · espacio saltar · Shift correr · Ctrl agacharse · E abrir/cerrar · Q apertura gradual · M plano · L linterna. Ascensor: E frente a la botonera exterior o dentro de la cabina.</p><select id="quality"><option value="low">Ligera · 720 px</option><option value="medium">Media · 900 px</option></select> <button id="start">Entrar</button><details><summary>Importar modelo GLB local (opcional)</summary><select id="localTarget"><option>telefono</option><option>banco oeste</option><option>banco este</option><option>planta oeste</option><option>planta este</option></select><input id="localModel" type="file" accept=".glb"></details><p id="error"></p></div></div><div id="ui"><div id="hud"><span id="level">NIVEL 00</span><span id="assetHud"></span><span id="fps"></span></div><div id="cross"></div><div id="hint"></div><div id="plan"></div></div><script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UMBRAL 28 — Instituto habitado</title><style>*{box-sizing:border-box}body{margin:0;background:#0d141d;color:#d9e4ed;font:14px system-ui;overflow:hidden}canvas{display:block}#ui{position:absolute;inset:0;pointer-events:none;padding:18px}#hud{display:flex;justify-content:space-between;font:12px monospace}#cross{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:white}#hint{position:absolute;top:55%;width:100%;text-align:center;left:0;text-shadow:0 1px 5px black}#menu{position:absolute;inset:0;display:grid;place-items:center;background:#0c1520f2;z-index:5}#menu>div{max-width:580px;padding:30px}h1{font-size:55px;font-weight:300;letter-spacing:.22em;margin:10px 0}button,select{background:#223746;color:#e5edf5;border:1px solid #71899d;padding:12px;font:inherit;cursor:pointer}#plan{position:absolute;right:18px;top:45px;width:min(400px,90vw);background:#101a24eF;border:1px solid #667e91;padding:12px;display:none;pointer-events:auto}#plan svg{width:100%;display:block}#note{line-height:1.65;color:#afc0cf}#error{color:#f0a490}</style><div id="menu"><div><small>ESTACIÓN 07 / RECONSTRUCCIÓN</small><h1>UMBRAL</h1><p>Reconstrucción 28 · Escala real de mobiliario. <span id="assetsStatus">Preparando recursos…</span></p><p id="note">WASD caminar · mouse mirar · espacio saltar · Shift correr · Ctrl agacharse · E abrir/cerrar · Q apertura gradual · M plano · L linterna. Ascensor: E frente a la botonera exterior o dentro de la cabina.</p><select id="quality"><option value="low">Ligera · 720 px</option><option value="medium">Media · 900 px</option></select> <button id="start">Entrar</button><details><summary>Importar modelo GLB local (opcional)</summary><select id="localTarget"><option>telefono</option><option>banco oeste</option><option>banco este</option><option>planta oeste</option><option>planta este</option></select><input id="localModel" type="file" accept=".glb"></details><p id="error"></p></div></div><div id="ui"><div id="hud"><span id="level">NIVEL 00</span><span id="assetHud"></span><span id="fps"></span></div><div id="cross"></div><div id="hint"></div><div id="plan"></div></div><script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>
 const P={
   "version": "20",
   "units": "m",
@@ -2234,7 +2234,7 @@ function bakedModel(id){
  const inv=src.matrixWorld.clone().invert();
  src.traverse(o=>{
   if(!o.isMesh||!o.geometry)return;
-  if(id.startsWith('desktop:') && new THREE.Box3().setFromObject(o).max.y<.751)return;
+  if(id.startsWith('desktop:') && new THREE.Box3().setFromObject(o).max.y<=.75001)return;
   let p=o.geometry.attributes.position,n=o.geometry.attributes.normal,u=o.geometry.attributes.uv;
   if(!p)return;
   const tr=inv.clone().multiply(o.matrixWorld);
@@ -2268,12 +2268,22 @@ for(const l of P.levels)for(const r of l.rooms){
  const a=(id,x,z,rot=0,mounted=false,scale=1,collide=true,dy=0)=>roomAsset(l,r,id,x,z,rot,mounted,scale,collide,dy);
  const side=(id,z,scale=1)=>a(id,outer,z,face,false,scale);
  const workstation=(x,z,rot=0)=>{
-  // Desk drawers and screen face local +Z. Chair faces local +Z too,
-  // so a chair on the desk's +Z side must rotate 180 degrees.
-  a('officeDesk',x,z,rot,false,1.6);
-  const desktop=(name,dx,dz)=>{const q=bakedModel('desktop:'+name).clone(true);const root=new THREE.Group();root.add(q);q.position.set(0,.518,-.32);root.rotation.y=rot;root.position.set(r.x+x+dx*Math.cos(rot)+dz*Math.sin(rot),l.y,r.z+z-dx*Math.sin(rot)+dz*Math.cos(rot));groups.get(l.id).add(root);placed.push({id:name,root,level:l.id});};
-  desktop('crt',-.48,-.24);desktop('keyboard',-.48,.30);desktop('docs',.47,.20);desktop('lamp',.86,-.28);
-  a('chair',x+Math.sin(rot)*1.24,z+Math.cos(rot)*1.24,rot+Math.PI);
+  const desk=a('officeDesk',x,z,rot,false,1);
+  // Original tabletop center y=.76, thickness .065. Accessories were authored
+  // on a demonstration stand with top y=.75; remove stand and align to real top.
+  const desktop=(name,dx,dz,scale=1)=>{
+   const q=bakedModel('desktop:'+name).clone(true);
+   const root=new THREE.Group();root.add(q);
+   const b=new THREE.Box3().setFromObject(q),c=b.getCenter(new THREE.Vector3());
+   q.scale.setScalar(scale);q.position.set(-c.x*scale,.7925-b.min.y*scale,-c.z*scale);
+   root.rotation.y=rot;root.position.set(r.x+x+dx*Math.cos(rot)+dz*Math.sin(rot),l.y,r.z+z-dx*Math.sin(rot)+dz*Math.cos(rot));
+   groups.get(l.id).add(root);placed.push({id:name,root,level:l.id});
+  };
+  desktop('crt',-.29,-.15,.82);
+  desktop('keyboard',-.28,.17,.82);
+  desktop('docs',.29,.16,.65);
+  desktop('lamp',.48,-.20,.85);
+  a('chair',x+Math.sin(rot)*.83,z+Math.cos(rot)*.83,rot+Math.PI);
  };
  const board=(id='chalkboard')=>a(id,w/2,.22,0,true,1,false);
  switch(r.id){
@@ -2282,14 +2292,14 @@ for(const l of P.levels)for(const r of l.rooms){
    a('books',w/2,2.1);a('chair',w/2,3.25,Math.PI);
    a('books',w/2,d-2);a('chair',w/2,d-3.15,0);break;
  case 'G1': case 'U4':
-   workstation(left?2.0:w-2.0,2.0,face);workstation(left?2.0:w-2.0,d-2,face);
-   a('books',left?5.9:2.9,1.65);a('chair',left?5.9:2.9,2.8,Math.PI);
+   workstation(left?1.05:w-1.05,2.2,face);workstation(left?1.05:w-1.05,d-2.2,face);
+   a('books',left?4.65:w-4.65,1.65);a('chair',left?4.65:w-4.65,2.65,Math.PI);
    a('shelves',outer,d/2,face);a('cabinet',w/2,.65,0);a('cabinet',w/2,d-.65,Math.PI);board();break;
  case 'G2': case 'U2':
-   workstation(w/2,2.2,0,'officeDesk');side('cabinet',1.2);side('cabinet',3);
+   workstation(left?1.05:w-1.05,2.65,face);a('cabinet',w/2,.65,0);side('cabinet',4.8);
    side('cabinet',d-1.2);a('books',w/2,d-2.1,Math.PI);a('chair',w/2,d-3.25,0);board();break;
  case 'G5':
-   workstation(w/2,2.0,0);side('cabinet',1.3);side('deskphone',3.2);
+   workstation(left?1.05:w-1.05,2.2,face);side('cabinet',1.3);side('deskphone',3.2);
    a('console',w/2,d-2,Math.PI);board('board');break;
  case 'U5':
    workstation(w/2,2.0,0);side('labRack',1.4);side('scope',3.3);
@@ -2298,7 +2308,7 @@ for(const l of P.levels)for(const r of l.rooms){
    a('optical',w/2,2.1);side('scope',1.15);side('supply',3.1);side('pump',d-1.3);
    side('labRack',d-3.2);a('interferometer',w/2,d-3.3);board();break;
  case 'U1':
-   workstation(w/2,2.1,0);side('shelves',1.2);side('docs',d-1.1);
+   workstation(left?1.05:w-1.05,2.2,face);side('shelves',1.2);side('docs',d-1.1);
    dressingLevel=l.id;telescopeSet(groups.get(l.id),r.x+w/2,l.y,r.z+d-2.5);board();break;
  case 'G3':
    side('lockers',1.5);side('coffee',3.4);side('micro',5.3);
