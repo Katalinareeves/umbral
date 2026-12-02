@@ -1,0 +1,1630 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UMBRAL 12 — Materiales</title><style>*{box-sizing:border-box}body{margin:0;background:#0d141d;color:#d9e4ed;font:14px system-ui;overflow:hidden}canvas{display:block}#ui{position:absolute;inset:0;pointer-events:none;padding:18px}#hud{display:flex;justify-content:space-between;font:12px monospace}#cross{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:white}#hint{position:absolute;top:55%;width:100%;text-align:center;left:0;text-shadow:0 1px 5px black}#menu{position:absolute;inset:0;display:grid;place-items:center;background:#0c1520f2;z-index:5}#menu>div{max-width:580px;padding:30px}h1{font-size:55px;font-weight:300;letter-spacing:.22em;margin:10px 0}button,select{background:#223746;color:#e5edf5;border:1px solid #71899d;padding:12px;font:inherit;cursor:pointer}#plan{position:absolute;right:18px;top:45px;width:min(400px,90vw);background:#101a24eF;border:1px solid #667e91;padding:12px;display:none;pointer-events:auto}#plan svg{width:100%;display:block}#note{line-height:1.65;color:#afc0cf}#error{color:#f0a490}</style><div id="menu"><div><small>ESTACIÓN 07 / RECONSTRUCCIÓN</small><h1>UMBRAL</h1><p>Reconstrucción 12 · Materiales y detalle industrial.</p><p id="note">WASD caminar · mouse mirar · espacio saltar · Shift correr · Ctrl agacharse · E abrir/cerrar · Q apertura gradual · M plano · L linterna. Ascensor: E frente a la botonera exterior o dentro de la cabina.</p><select id="quality"><option value="low">Ligera · 540 px</option><option value="medium">Media · 900 px</option></select> <button id="start">Entrar</button><p id="error"></p></div></div><div id="ui"><div id="hud"><span id="level">NIVEL 00</span><span id="fps"></span></div><div id="cross"></div><div id="hint"></div><div id="plan"></div></div><script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>
+const P={
+  "version": "11",
+  "units": "m",
+  "bounds": [
+    34,
+    28
+  ],
+  "wallThickness": 0.18,
+  "player": {
+    "height": 1.75,
+    "eye": 1.65,
+    "radius": 0.25
+  },
+  "levels": [
+    {
+      "id": -1,
+      "name": "Subterráneo",
+      "y": -8.8,
+      "height": 8,
+      "rooms": [
+        {
+          "id": "B0",
+          "name": "Generadores",
+          "x": 0,
+          "z": 0,
+          "w": 10,
+          "d": 8,
+          "doors": [
+            {
+              "side": "S",
+              "at": 5,
+              "width": 1.2
+            }
+          ]
+        },
+        {
+          "id": "B1",
+          "name": "Refrigeración",
+          "x": 24,
+          "z": 0,
+          "w": 10,
+          "d": 8,
+          "doors": [
+            {
+              "side": "S",
+              "at": 29,
+              "width": 1.2
+            }
+          ]
+        },
+        {
+          "id": "B2",
+          "name": "Contención",
+          "x": 0,
+          "z": 11,
+          "w": 8,
+          "d": 17,
+          "doors": [
+            {
+              "side": "E",
+              "at": 19,
+              "width": 1.2
+            }
+          ]
+        },
+        {
+          "id": "B3",
+          "name": "Laboratorio G-04",
+          "x": 26,
+          "z": 11,
+          "w": 8,
+          "d": 17,
+          "doors": [
+            {
+              "side": "W",
+              "at": 19,
+              "width": 1.2
+            }
+          ]
+        },
+        {
+          "id": "B4",
+          "name": "Control de acceso",
+          "x": 11.8,
+          "z": 0,
+          "w": 5.2,
+          "d": 6.5,
+          "doors": [
+            {
+              "side": "S",
+              "at": 14.4,
+              "width": 1.2
+            }
+          ]
+        },
+        {
+          "id": "B5",
+          "name": "Ascensor industrial",
+          "x": 17,
+          "z": 0,
+          "w": 5.2,
+          "d": 6.5,
+          "doors": [
+            {
+              "side": "S",
+              "at": 19.6,
+              "width": 1.6
+            }
+          ]
+        },
+        {
+          "id": "B6",
+          "name": "Cámara experimental",
+          "x": 11,
+          "z": 11,
+          "w": 12,
+          "d": 17,
+          "doors": [
+            {
+              "side": "N",
+              "at": 17,
+              "width": 2.4
+            }
+          ]
+        }
+      ],
+      "walls": [
+        [
+          0,
+          0,
+          34,
+          0
+        ],
+        [
+          0,
+          8,
+          4.4,
+          8
+        ],
+        [
+          5.6,
+          8,
+          10,
+          8
+        ],
+        [
+          24,
+          8,
+          28.4,
+          8
+        ],
+        [
+          29.6,
+          8,
+          34,
+          8
+        ],
+        [
+          0,
+          0,
+          0,
+          28
+        ],
+        [
+          10,
+          0,
+          10,
+          8
+        ],
+        [
+          24,
+          0,
+          24,
+          8
+        ],
+        [
+          34,
+          0,
+          34,
+          28
+        ],
+        [
+          0,
+          11,
+          8,
+          11
+        ],
+        [
+          11,
+          11,
+          15.8,
+          11
+        ],
+        [
+          18.2,
+          11,
+          23,
+          11
+        ],
+        [
+          26,
+          11,
+          34,
+          11
+        ],
+        [
+          0,
+          28,
+          34,
+          28
+        ],
+        [
+          8,
+          11,
+          8,
+          18.4
+        ],
+        [
+          8,
+          19.6,
+          8,
+          28
+        ],
+        [
+          26,
+          11,
+          26,
+          18.4
+        ],
+        [
+          26,
+          19.6,
+          26,
+          28
+        ],
+        [
+          11.8,
+          6.5,
+          13.8,
+          6.5
+        ],
+        [
+          15.0,
+          6.5,
+          18.8,
+          6.5
+        ],
+        [
+          20.4,
+          6.5,
+          22.2,
+          6.5
+        ],
+        [
+          11.8,
+          0,
+          11.8,
+          6.5
+        ],
+        [
+          17.0,
+          0,
+          17.0,
+          6.5
+        ],
+        [
+          22.2,
+          0,
+          22.2,
+          6.5
+        ],
+        [
+          11,
+          11,
+          11,
+          28
+        ],
+        [
+          23,
+          11,
+          23,
+          28
+        ]
+      ],
+      "doors": [
+        {
+          "room": "B0",
+          "name": "Generadores",
+          "side": "S",
+          "segment": [
+            4.4,
+            8,
+            5.6,
+            8
+          ],
+          "width": 1.2,
+          "kind": "acero",
+          "opening": "inward",
+          "clearanceRadius": 1.5499999999999998
+        },
+        {
+          "room": "B1",
+          "name": "Refrigeración",
+          "side": "S",
+          "segment": [
+            28.4,
+            8,
+            29.6,
+            8
+          ],
+          "width": 1.2,
+          "kind": "acero",
+          "opening": "inward",
+          "clearanceRadius": 1.5499999999999998
+        },
+        {
+          "room": "B2",
+          "name": "Contención",
+          "side": "E",
+          "segment": [
+            8,
+            18.4,
+            8,
+            19.6
+          ],
+          "width": 1.2,
+          "kind": "acero",
+          "opening": "inward",
+          "clearanceRadius": 1.5499999999999998
+        },
+        {
+          "room": "B3",
+          "name": "Laboratorio G-04",
+          "side": "W",
+          "segment": [
+            26,
+            18.4,
+            26,
+            19.6
+          ],
+          "width": 1.2,
+          "kind": "acero",
+          "opening": "inward",
+          "clearanceRadius": 1.5499999999999998
+        },
+        {
+          "room": "B4",
+          "name": "Control de acceso",
+          "side": "S",
+          "segment": [
+            13.8,
+            6.5,
+            15.0,
+            6.5
+          ],
+          "width": 1.2,
+          "kind": "acero",
+          "opening": "inward",
+          "clearanceRadius": 1.5499999999999998
+        },
+        {
+          "room": "B5",
+          "name": "Ascensor industrial",
+          "side": "S",
+          "segment": [
+            18.8,
+            6.5,
+            20.400000000000002,
+            6.5
+          ],
+          "width": 1.6,
+          "kind": "acero",
+          "opening": "inward",
+          "clearanceRadius": 1.9500000000000002
+        },
+        {
+          "room": "B6",
+          "name": "Cámara experimental",
+          "side": "N",
+          "segment": [
+            15.8,
+            11,
+            18.2,
+            11
+          ],
+          "width": 2.4,
+          "kind": "blindada",
+          "opening": "inward",
+          "clearanceRadius": 2.75
+        }
+      ]
+    },
+    {
+      "id": 0,
+      "name": "Planta baja",
+      "y": 0,
+      "height": 4.2,
+      "rooms": [
+        {
+          "id": "G0",
+          "name": "Archivo científico",
+          "x": 0,
+          "z": 0,
+          "w": 8.8,
+          "d": 8,
+          "doors": [
+            {
+              "side": "E",
+              "at": 4.0,
+              "width": 1.2
+            }
+          ]
+        },
+        {
+          "id": "G3",
+          "name": "Sala de personal",
+          "x": 25.2,
+          "z": 0,
+          "w": 8.8,
+          "d": 8,
+          "doors": [
+            {
+              "side": "W",
+              "at": 4.0,
+              "width": 1.2
+            }
+          ]
+        },
+        {
+          "id": "G1",
+          "name": "Oficina científica",
+          "x": 0,
+          "z": 8,
+          "w": 8.8,
+          "d": 10,
+          "doors": [
+            {
+              "side": "E",
+              "at": 13.0,
+              "width": 1.2
+            }
+          ]
+        },
+        {
+          "id": "G4",
+          "name": "Laboratorio secundario",
+          "x": 25.2,
+          "z": 8,
+          "w": 8.8,
+          "d": 10,
+          "doors": [
+            {
+              "side": "W",
+              "at": 13.0,
+              "width": 1.2
+            }
+          ]
+        },
+        {
+          "id": "G2",
+          "name": "Administración",
+          "x": 0,
+          "z": 18,
+          "w": 8.8,
+          "d": 10,
+          "doors": [
+            {
+              "side": "E",
+              "at": 23.0,
+              "width": 1.2
+            }
+          ]
+        },
+        {
+          "id": "G5",
+          "name": "Seguridad",
+          "x": 25.2,
+          "z": 18,
+          "w": 8.8,
+          "d": 10,
+          "doors": [
+            {
+              "side": "W",
+              "at": 23.0,
+              "width": 1.2
+            }
+          ]
+        },
+        {
+          "id": "GB",
+          "name": "Baños",
+          "x": 11.8,
+          "z": 0,
+          "w": 5.2,
+          "d": 6.5,
+          "doors": [
+            {
+              "side": "S",
+              "at": 14.4,
+              "width": 1.2
+            }
+          ]
+        },
+        {
+          "id": "GS",
+          "name": "Ascensor industrial",
+          "x": 17,
+          "z": 0,
+          "w": 5.2,
+          "d": 6.5,
+          "doors": [
+            {
+              "side": "S",
+              "at": 19.6,
+              "width": 1.6
+            }
+          ]
+        },
+        {
+          "id": "GL",
+          "name": "Vestíbulo",
+          "x": 11.8,
+          "z": 9.5,
+          "w": 10.4,
+          "d": 18.5,
+          "doors": [
+            {
+              "side": "N",
+              "at": 17,
+              "width": 1.8
+            },
+            {
+              "side": "W",
+              "at": 24.5,
+              "width": 1.6
+            },
+            {
+              "side": "E",
+              "at": 24.5,
+              "width": 1.6
+            },
+            {
+              "side": "S",
+              "at": 17,
+              "width": 2.0
+            }
+          ]
+        }
+      ],
+      "walls": [
+        [
+          0,
+          0,
+          34.0,
+          0
+        ],
+        [
+          0,
+          8,
+          8.8,
+          8
+        ],
+        [
+          25.2,
+          8,
+          34.0,
+          8
+        ],
+        [
+          0,
+          0,
+          0,
+          28
+        ],
+        [
+          8.8,
+          0,
+          8.8,
+          3.4
+        ],
+        [
+          8.8,
+          4.6,
+          8.8,
+          12.4
+        ],
+        [
+          8.8,
+          13.6,
+          8.8,
+          22.4
+        ],
+        [
+          8.8,
+          23.6,
+          8.8,
+          28
+        ],
+        [
+          25.2,
+          0,
+          25.2,
+          3.4
+        ],
+        [
+          25.2,
+          4.6,
+          25.2,
+          12.4
+        ],
+        [
+          25.2,
+          13.6,
+          25.2,
+          22.4
+        ],
+        [
+          25.2,
+          23.6,
+          25.2,
+          28
+        ],
+        [
+          34.0,
+          0,
+          34.0,
+          28
+        ],
+        [
+          0,
+          18,
+          8.8,
+          18
+        ],
+        [
+          25.2,
+          18,
+          34.0,
+          18
+        ],
+        [
+          0,
+          28,
+          16.0,
+          28
+        ],
+        [
+          18.0,
+          28,
+          34.0,
+          28
+        ],
+        [
+          11.8,
+          6.5,
+          13.8,
+          6.5
+        ],
+        [
+          15.0,
+          6.5,
+          18.8,
+          6.5
+        ],
+        [
+          20.4,
+          6.5,
+          22.2,
+          6.5
+        ],
+        [
+          11.8,
+          0,
+          11.8,
+          6.5
+        ],
+        [
+          11.8,
+          9.5,
+          11.8,
+          23.7
+        ],
+        [
+          11.8,
+          25.3,
+          11.8,
+          28.0
+        ],
+        [
+          17.0,
+          0,
+          17.0,
+          6.5
+        ],
+        [
+          22.2,
+          0,
+          22.2,
+          6.5
+        ],
+        [
+          22.2,
+          9.5,
+          22.2,
+          23.7
+        ],
+        [
+          22.2,
+          25.3,
+          22.2,
+          28.0
+        ],
+        [
+          11.8,
+          9.5,
+          16.1,
+          9.5
+        ],
+        [
+          17.9,
+          9.5,
+          22.2,
+          9.5
+        ],
+        [
+          14.3,
+          28,
+          14.3,
+          30.4
+        ],
+        [
+          19.7,
+          28,
+          19.7,
+          30.4
+        ],
+        [
+          14.3,
+          30.4,
+          19.7,
+          30.4
+        ]
+      ],
+      "doors": [
+        {
+          "room": "G0",
+          "name": "Archivo científico",
+          "side": "E",
+          "segment": [
+            8.8,
+            3.4,
+            8.8,
+            4.6
+          ],
+          "width": 1.2,
+          "kind": "madera",
+          "opening": "inward",
+          "clearanceRadius": 1.5499999999999998
+        },
+        {
+          "room": "G3",
+          "name": "Sala de personal",
+          "side": "W",
+          "segment": [
+            25.2,
+            3.4,
+            25.2,
+            4.6
+          ],
+          "width": 1.2,
+          "kind": "madera",
+          "opening": "inward",
+          "clearanceRadius": 1.5499999999999998
+        },
+        {
+          "room": "G1",
+          "name": "Oficina científica",
+          "side": "E",
+          "segment": [
+            8.8,
+            12.4,
+            8.8,
+            13.6
+          ],
+          "width": 1.2,
+          "kind": "madera",
+          "opening": "inward",
+          "clearanceRadius": 1.5499999999999998
+        },
+        {
+          "room": "G4",
+          "name": "Laboratorio secundario",
+          "side": "W",
+          "segment": [
+            25.2,
+            12.4,
+            25.2,
+            13.6
+          ],
+          "width": 1.2,
+          "kind": "acero",
+          "opening": "inward",
+          "clearanceRadius": 1.5499999999999998
+        },
+        {
+          "room": "G2",
+          "name": "Administración",
+          "side": "E",
+          "segment": [
+            8.8,
+            22.4,
+            8.8,
+            23.6
+          ],
+          "width": 1.2,
+          "kind": "madera",
+          "opening": "inward",
+          "clearanceRadius": 1.5499999999999998
+        },
+        {
+          "room": "G5",
+          "name": "Seguridad",
+          "side": "W",
+          "segment": [
+            25.2,
+            22.4,
+            25.2,
+            23.6
+          ],
+          "width": 1.2,
+          "kind": "acero",
+          "opening": "inward",
+          "clearanceRadius": 1.5499999999999998
+        },
+        {
+          "room": "GB",
+          "name": "Baños",
+          "side": "S",
+          "segment": [
+            13.8,
+            6.5,
+            15.0,
+            6.5
+          ],
+          "width": 1.2,
+          "kind": "madera",
+          "opening": "inward",
+          "clearanceRadius": 1.5499999999999998
+        },
+        {
+          "room": "GS",
+          "name": "Ascensor industrial",
+          "side": "S",
+          "segment": [
+            18.8,
+            6.5,
+            20.400000000000002,
+            6.5
+          ],
+          "width": 1.6,
+          "kind": "acero",
+          "opening": "inward",
+          "clearanceRadius": 1.9500000000000002
+        },
+        {
+          "room": "GL",
+          "name": "Vestíbulo",
+          "side": "N",
+          "segment": [
+            16.1,
+            9.5,
+            17.9,
+            9.5
+          ],
+          "width": 1.8,
+          "kind": "madera",
+          "opening": "inward",
+          "clearanceRadius": 2.15
+        },
+        {
+          "room": "GL",
+          "name": "Vestíbulo",
+          "side": "S",
+          "segment": [
+            16.0,
+            28.0,
+            18.0,
+            28.0
+          ],
+          "width": 2.0,
+          "kind": "madera",
+          "opening": "inward",
+          "clearanceRadius": 2.35
+        },
+        {
+          "room": "GL",
+          "name": "Vestíbulo",
+          "side": "W",
+          "segment": [
+            11.8,
+            23.7,
+            11.8,
+            25.3
+          ],
+          "width": 1.6,
+          "kind": "madera",
+          "opening": "inward",
+          "clearanceRadius": 1.9500000000000002
+        },
+        {
+          "room": "GL",
+          "name": "Vestíbulo",
+          "side": "E",
+          "segment": [
+            22.200000000000003,
+            23.7,
+            22.200000000000003,
+            25.3
+          ],
+          "width": 1.6,
+          "kind": "madera",
+          "opening": "inward",
+          "clearanceRadius": 1.9500000000000002
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Segundo piso",
+      "y": 4.2,
+      "height": 3.8,
+      "rooms": [
+        {
+          "id": "U0",
+          "name": "Biblioteca histórica",
+          "x": 0,
+          "z": 0,
+          "w": 8.8,
+          "d": 8,
+          "doors": [
+            {
+              "side": "E",
+              "at": 4.0,
+              "width": 1.2
+            }
+          ]
+        },
+        {
+          "id": "U3",
+          "name": "Sala de reuniones",
+          "x": 25.2,
+          "z": 0,
+          "w": 8.8,
+          "d": 8,
+          "doors": [
+            {
+              "side": "W",
+              "at": 4.0,
+              "width": 1.2
+            }
+          ]
+        },
+        {
+          "id": "U1",
+          "name": "Astrofísica y cosmología",
+          "x": 0,
+          "z": 8,
+          "w": 8.8,
+          "d": 10,
+          "doors": [
+            {
+              "side": "E",
+              "at": 13.0,
+              "width": 1.2
+            }
+          ]
+        },
+        {
+          "id": "U4",
+          "name": "Análisis de datos",
+          "x": 25.2,
+          "z": 8,
+          "w": 8.8,
+          "d": 10,
+          "doors": [
+            {
+              "side": "W",
+              "at": 13.0,
+              "width": 1.2
+            }
+          ]
+        },
+        {
+          "id": "U2",
+          "name": "Dirección científica",
+          "x": 0,
+          "z": 18,
+          "w": 8.8,
+          "d": 10,
+          "doors": [
+            {
+              "side": "E",
+              "at": 23.0,
+              "width": 1.2
+            }
+          ]
+        },
+        {
+          "id": "U5",
+          "name": "Comunicaciones",
+          "x": 25.2,
+          "z": 18,
+          "w": 8.8,
+          "d": 10,
+          "doors": [
+            {
+              "side": "W",
+              "at": 23.0,
+              "width": 1.2
+            }
+          ]
+        },
+        {
+          "id": "UB",
+          "name": "Baños",
+          "x": 11.8,
+          "z": 0,
+          "w": 5.2,
+          "d": 6.5,
+          "doors": [
+            {
+              "side": "S",
+              "at": 14.4,
+              "width": 1.2
+            }
+          ]
+        },
+        {
+          "id": "US",
+          "name": "Hueco de servicio",
+          "x": 17,
+          "z": 0,
+          "w": 5.2,
+          "d": 6.5,
+          "doors": [
+            {
+              "side": "S",
+              "at": 19.6,
+              "width": 1.6
+            }
+          ]
+        },
+        {
+          "id": "UL",
+          "name": "Galería",
+          "x": 11.8,
+          "z": 9.5,
+          "w": 10.4,
+          "d": 18.5,
+          "doors": [
+            {
+              "side": "N",
+              "at": 17,
+              "width": 1.8,
+              "kind": "vano"
+            },
+            {
+              "side": "W",
+              "at": 24.5,
+              "width": 1.6,
+              "kind": "vano"
+            },
+            {
+              "side": "E",
+              "at": 24.5,
+              "width": 1.6,
+              "kind": "vano"
+            }
+          ]
+        }
+      ],
+      "walls": [
+        [
+          0,
+          0,
+          34.0,
+          0
+        ],
+        [
+          0,
+          8,
+          8.8,
+          8
+        ],
+        [
+          25.2,
+          8,
+          34.0,
+          8
+        ],
+        [
+          0,
+          0,
+          0,
+          28
+        ],
+        [
+          8.8,
+          0,
+          8.8,
+          3.4
+        ],
+        [
+          8.8,
+          4.6,
+          8.8,
+          12.4
+        ],
+        [
+          8.8,
+          13.6,
+          8.8,
+          22.4
+        ],
+        [
+          8.8,
+          23.6,
+          8.8,
+          28
+        ],
+        [
+          25.2,
+          0,
+          25.2,
+          3.4
+        ],
+        [
+          25.2,
+          4.6,
+          25.2,
+          12.4
+        ],
+        [
+          25.2,
+          13.6,
+          25.2,
+          22.4
+        ],
+        [
+          25.2,
+          23.6,
+          25.2,
+          28
+        ],
+        [
+          34.0,
+          0,
+          34.0,
+          28
+        ],
+        [
+          0,
+          18,
+          8.8,
+          18
+        ],
+        [
+          25.2,
+          18,
+          34.0,
+          18
+        ],
+        [
+          0,
+          28,
+          34.0,
+          28
+        ],
+        [
+          11.8,
+          6.5,
+          13.8,
+          6.5
+        ],
+        [
+          15.0,
+          6.5,
+          18.8,
+          6.5
+        ],
+        [
+          20.4,
+          6.5,
+          22.2,
+          6.5
+        ],
+        [
+          11.8,
+          0,
+          11.8,
+          6.5
+        ],
+        [
+          11.8,
+          9.5,
+          11.8,
+          23.7
+        ],
+        [
+          11.8,
+          25.3,
+          11.8,
+          28.0
+        ],
+        [
+          17.0,
+          0,
+          17.0,
+          6.5
+        ],
+        [
+          22.2,
+          0,
+          22.2,
+          6.5
+        ],
+        [
+          22.2,
+          9.5,
+          22.2,
+          23.7
+        ],
+        [
+          22.2,
+          25.3,
+          22.2,
+          28.0
+        ],
+        [
+          11.8,
+          9.5,
+          16.1,
+          9.5
+        ],
+        [
+          17.9,
+          9.5,
+          22.2,
+          9.5
+        ]
+      ],
+      "doors": [
+        {
+          "room": "U0",
+          "name": "Biblioteca histórica",
+          "side": "E",
+          "segment": [
+            8.8,
+            3.4,
+            8.8,
+            4.6
+          ],
+          "width": 1.2,
+          "kind": "madera",
+          "opening": "inward",
+          "clearanceRadius": 1.5499999999999998
+        },
+        {
+          "room": "U3",
+          "name": "Sala de reuniones",
+          "side": "W",
+          "segment": [
+            25.2,
+            3.4,
+            25.2,
+            4.6
+          ],
+          "width": 1.2,
+          "kind": "madera",
+          "opening": "inward",
+          "clearanceRadius": 1.5499999999999998
+        },
+        {
+          "room": "U1",
+          "name": "Astrofísica y cosmología",
+          "side": "E",
+          "segment": [
+            8.8,
+            12.4,
+            8.8,
+            13.6
+          ],
+          "width": 1.2,
+          "kind": "madera",
+          "opening": "inward",
+          "clearanceRadius": 1.5499999999999998
+        },
+        {
+          "room": "U4",
+          "name": "Análisis de datos",
+          "side": "W",
+          "segment": [
+            25.2,
+            12.4,
+            25.2,
+            13.6
+          ],
+          "width": 1.2,
+          "kind": "madera",
+          "opening": "inward",
+          "clearanceRadius": 1.5499999999999998
+        },
+        {
+          "room": "U2",
+          "name": "Dirección científica",
+          "side": "E",
+          "segment": [
+            8.8,
+            22.4,
+            8.8,
+            23.6
+          ],
+          "width": 1.2,
+          "kind": "madera",
+          "opening": "inward",
+          "clearanceRadius": 1.5499999999999998
+        },
+        {
+          "room": "U5",
+          "name": "Comunicaciones",
+          "side": "W",
+          "segment": [
+            25.2,
+            22.4,
+            25.2,
+            23.6
+          ],
+          "width": 1.2,
+          "kind": "madera",
+          "opening": "inward",
+          "clearanceRadius": 1.5499999999999998
+        },
+        {
+          "room": "UB",
+          "name": "Baños",
+          "side": "S",
+          "segment": [
+            13.8,
+            6.5,
+            15.0,
+            6.5
+          ],
+          "width": 1.2,
+          "kind": "madera",
+          "opening": "inward",
+          "clearanceRadius": 1.5499999999999998
+        },
+        {
+          "room": "US",
+          "name": "Hueco de servicio",
+          "side": "S",
+          "segment": [
+            18.8,
+            6.5,
+            20.400000000000002,
+            6.5
+          ],
+          "width": 1.6,
+          "kind": "acero",
+          "opening": "inward",
+          "clearanceRadius": 1.9500000000000002
+        },
+        {
+          "room": "UL",
+          "name": "Galería",
+          "side": "N",
+          "segment": [
+            16.1,
+            9.5,
+            17.9,
+            9.5
+          ],
+          "width": 1.8,
+          "kind": "vano",
+          "opening": "open passage",
+          "clearanceRadius": 0
+        },
+        {
+          "room": "UL",
+          "name": "Galería",
+          "side": "W",
+          "segment": [
+            11.8,
+            23.7,
+            11.8,
+            25.3
+          ],
+          "width": 1.6,
+          "kind": "vano",
+          "opening": "open passage",
+          "clearanceRadius": 0
+        },
+        {
+          "room": "UL",
+          "name": "Galería",
+          "side": "E",
+          "segment": [
+            22.200000000000003,
+            23.7,
+            22.200000000000003,
+            25.3
+          ],
+          "width": 1.6,
+          "kind": "vano",
+          "opening": "open passage",
+          "clearanceRadius": 0
+        }
+      ]
+    }
+  ],
+  "stairs": [
+    {
+      "x": 12.3,
+      "z": 10.5,
+      "w": 2,
+      "d": 9,
+      "rise": 4.2
+    },
+    {
+      "x": 19.7,
+      "z": 10.5,
+      "w": 2,
+      "d": 9,
+      "rise": 4.2
+    }
+  ],
+  "upperVoid": {
+    "x": 14.6,
+    "z": 12,
+    "w": 4.8,
+    "d": 10.5
+  },
+  "vestibule": {
+    "x": 14.3,
+    "z": 28,
+    "w": 5.4,
+    "d": 2.4
+  },
+  "elevator": {
+    "x": 18.4,
+    "z": 0.5,
+    "w": 2.4,
+    "d": 2.5,
+    "levels": [
+      -1,
+      0
+    ],
+    "doorWidth": 1.4,
+    "height": 2.6,
+    "travelSeconds": 4
+  },
+  "design": {
+    "architecture": "Instituto científico adaptado, institucional 1950, simétrico, envejecido funcional, inspiración Outlast",
+    "lighting": "mixta predominio azul, zonas oscuras",
+    "doors": "según habitación, apertura normal y gradual",
+    "vestibule": "recepción entre escaleras, ventanas altas a ambos lados de entrada, carteleras, reloj, fotos, expendedora, papeleros, ceniceros, radiadores, extintores, plantas, cámaras, paraguas, abrigos, revistas, teléfono público",
+    "corridors": "señalética, tuberías, extintores, interruptores, luces defectuosas, cámaras, ventilación",
+    "administration": "burocrática desordenada, tecnología contemporánea, documentos, objetos personales, agendas, impresora, café, lámparas, abrigos, diplomas, plantas",
+    "security": "vigilancia y control de accesos, anomalías, monitores, llaves, radios, registros, armarios, mapas, cables, linternas, credenciales, grabaciones, alarmas",
+    "science": "oficina colaborativa interdisciplinaria, física real, libros, cuadernos, gráficos, preprints, posters, café, mochilas, USB, notas",
+    "archive": "parcialmente digitalizado, documentos científicos completos",
+    "staff": "comedor y descanso, electrodomésticos, tazas, notas, almuerzos, revistas, plantas, chaquetas, café, recipientes; decorativo",
+    "bath": "cerámica azul gris, espejos desfasados, jabón, tuberías, secador, papeleros, papel, humedad, ventilación, luz defectuosa",
+    "secondaryLab": "interdisciplinario, modernizado, apagado, puzzles principales accesibles y opcionales avanzados; mesa óptica, osciloscopios, cables, análisis, vacío, relojes, sensores, fuentes, herramientas, prototipos, cuadernos, calibración, manuales, gabinetes, batas, diagramas, pizarras, gafas, piezas",
+    "upper": "barandas metálicas, biblioteca histórica modernizada, director obsesionado, acceso mixto, comunicaciones exterior/anomalías/segundo observador; física, publicaciones, mapas celestes, computadores, telescopios, proyectores, libros, documentos, calendarios, discos, RF, relojes, carteles, lámparas, tazas, presentaciones",
+    "basement": "interferómetro anular, anomalía progresiva, cámara 12 × 17 × 8 m, contención combinada, energía parcial, puerta blindada, tuberías, instrumentos, cables, plataformas, monitores, señalética, cámaras, vacío, sensores, refrigeración, gabinetes, herramientas, documentación, trajes, emergencia, ventiladores"
+  },
+  "lobbyFurniture": [
+    {
+      "name": "recepcion",
+      "x": 15.65,
+      "z": 15.8,
+      "w": 2.7,
+      "d": 0.85
+    },
+    {
+      "name": "silla",
+      "x": 16.8,
+      "z": 14.95,
+      "w": 0.55,
+      "d": 0.55
+    },
+    {
+      "name": "banco oeste",
+      "x": 12.0,
+      "z": 20.1,
+      "w": 0.65,
+      "d": 2.1
+    },
+    {
+      "name": "banco este",
+      "x": 21.55,
+      "z": 20.1,
+      "w": 0.65,
+      "d": 2.1
+    },
+    {
+      "name": "expendedora",
+      "x": 12.02,
+      "z": 26.75,
+      "w": 0.78,
+      "d": 0.8
+    },
+    {
+      "name": "telefono",
+      "x": 21.7,
+      "z": 26.85,
+      "w": 0.34,
+      "d": 0.65
+    },
+    {
+      "name": "radiador oeste",
+      "x": 12.7,
+      "z": 27.65,
+      "w": 2.1,
+      "d": 0.22
+    },
+    {
+      "name": "radiador este",
+      "x": 19.2,
+      "z": 27.65,
+      "w": 2.1,
+      "d": 0.22
+    },
+    {
+      "name": "planta oeste",
+      "x": 12.0,
+      "z": 19.65,
+      "w": 0.42,
+      "d": 0.42
+    },
+    {
+      "name": "planta este",
+      "x": 21.78,
+      "z": 19.65,
+      "w": 0.42,
+      "d": 0.42
+    }
+  ],
+  "lobbyWindows": [
+    {
+      "x": 12.8,
+      "z": 28,
+      "w": 1.9,
+      "height": 2.7
+    },
+    {
+      "x": 19.3,
+      "z": 28,
+      "w": 1.9,
+      "height": 2.7
+    }
+  ]
+};
+const $=id=>document.getElementById(id);if(!window.THREE){$('error').textContent='No se pudo cargar Three.js. Comprueba tu conexión a internet.';throw Error('Three unavailable')}
+const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'low-power'});renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;document.body.prepend(renderer.domElement);const scene=new THREE.Scene();scene.background=new THREE.Color(0x101a25);scene.fog=new THREE.FogExp2(0x101a25,.018);const camera=new THREE.PerspectiveCamera(73,innerWidth/innerHeight,.05,65);camera.rotation.order='YXZ';scene.add(camera);scene.add(new THREE.HemisphereLight(0xc3ddf2,0x45403b,1.35));const sun=new THREE.DirectionalLight(0x9ec8ed,1.0);sun.position.set(-8,15,10);scene.add(sun);const torch=new THREE.SpotLight(0xd5e9ff,32,20,.58,.6,1.5);camera.add(torch);torch.target.position.set(0,0,-5);camera.add(torch.target);torch.visible=false;
+function mat(c){return new THREE.MeshLambertMaterial({color:c})}const wall=mat(0x697781),lower=mat(0x344b5c),floor=mat(0x666d71),concrete=mat(0x515c64),steel=mat(0x35444e),wood=mat(0x54463c),trim=mat(0x283740),lightmat=new THREE.MeshBasicMaterial({color:0xaacbe2});// World-space material finish, shared small procedural maps (no external assets).
+function finish(m,kind){const c=document.createElement('canvas');c.width=c.height=256;const ctx=c.getContext('2d');let seed=3271;const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;ctx.fillStyle='#c5c5c5';ctx.fillRect(0,0,256,256);for(let i=0;i<13000;i++){let v=125+Math.floor(rnd()*110);ctx.fillStyle=`rgba(${v},${v},${v},${kind==='metal'?.15:.25})`;let x=rnd()*256,y=rnd()*256;ctx.fillRect(x,y,kind==='wood'?1+rnd()*2:1+rnd()*3,kind==='wood'?8+rnd()*35:kind==='metal'?1:1+rnd()*3)}for(let i=0;i<100;i++){ctx.fillStyle=`rgba(30,30,30,${rnd()*.09})`;ctx.fillRect(rnd()*256,rnd()*256,2+rnd()*20,kind==='metal'?1:2+rnd()*18)}if(kind==='tile'){ctx.strokeStyle='#777';ctx.lineWidth=2;ctx.strokeRect(1,1,254,254);for(let i=0;i<1800;i++){ctx.fillStyle=rnd()>.5?'#a3a3a3':'#dedede';ctx.fillRect(rnd()*256,rnd()*256,1+rnd()*2,1+rnd()*2)}}const tex=new THREE.CanvasTexture(c);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.anisotropy=2;m.onBeforeCompile=sh=>{sh.uniforms.finishMap={value:tex};sh.vertexShader='varying vec3 vFinish; varying vec3 vFinishN;\n'+sh.vertexShader;sh.vertexShader=sh.vertexShader.replace('#include <worldpos_vertex>',`#include <worldpos_vertex>
+vec4 fp=vec4(transformed,1.0); vec3 fn=normal;
+#ifdef USE_INSTANCING
+fp=instanceMatrix*fp; fn=mat3(instanceMatrix)*fn;
+#endif
+vFinish=(modelMatrix*fp).xyz; vFinishN=normalize(mat3(modelMatrix)*fn);`);sh.fragmentShader='uniform sampler2D finishMap; varying vec3 vFinish; varying vec3 vFinishN;\n'+sh.fragmentShader;sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+vec3 nn=abs(normalize(vFinishN)); vec2 uvF=nn.y>0.5?vFinish.xz:(nn.x>nn.z?vFinish.zy:vFinish.xy); float grain=texture2D(finishMap,uvF*${kind==='tile'?'1.6667':kind==='wood'?'1.1':'0.85'}).r; diffuseColor.rgb*=0.63+grain*0.53;`);};m.customProgramCacheKey=()=>kind;return m;}
+finish(wall,'plaster');finish(lower,'paint');finish(floor,'tile');finish(concrete,'concrete');finish(steel,'metal');finish(wood,'wood');finish(trim,'metal');
+const unit=new THREE.BoxGeometry(1,1,1);const batches=new Map();let dynamic=[];function box(parent,x,y,z,w,h,d,m,rot=0,inst=true){if(w<=0||h<=0||d<=0)return;let mesh=new THREE.Mesh(unit,m);mesh.position.set(x,y,z);mesh.scale.set(w,h,d);mesh.rotation.y=rot;if(inst&&parent.userData.batch){let key=parent.uuid+m.uuid;let b=batches.get(key);if(!b){b={parent,m,matrices:[]};batches.set(key,b)}mesh.updateMatrix();b.matrices.push(mesh.matrix.clone())}else parent.add(mesh);return mesh}
+const glass=new THREE.MeshBasicMaterial({color:0x779bb5});const groups=new Map();const doorObjects=[];const railWalls=[];function inRect(x,z,r){return x>r.x&&x<r.x+r.w&&z>r.z&&z<r.z+r.d}const holes=[P.upperVoid,...P.stairs];function surface(g,lev){let y=lev.y;if(lev.id!==1){box(g,17,y-.12,14,34,.24,28,lev.id===-1?concrete:floor);if(lev.id===0)box(g,17,y-.12,29.2,5.4,.24,2.4,floor)}else{let xs=[0,34,...holes.flatMap(r=>[r.x,r.x+r.w])].sort((a,b)=>a-b),zs=[0,28,...holes.flatMap(r=>[r.z,r.z+r.d])].sort((a,b)=>a-b);for(let i=0;i<xs.length-1;i++)for(let j=0;j<zs.length-1;j++){let x=(xs[i]+xs[i+1])/2,z=(zs[j]+zs[j+1])/2;if(!holes.some(r=>inRect(x,z,r)))box(g,x,y-.12,z,xs[i+1]-xs[i],.24,zs[j+1]-zs[j],floor)}}}
+function segment(g,s,y,h,m,t=.18){let [x,z,X,Z]=s;box(g,(x+X)/2,y+h/2,(z+Z)/2,Math.hypot(X-x,Z-z),h,t,m,-Math.atan2(Z-z,X-x))}
+function addDoor(g,lev,d){let [x,z,X,Z]=d.segment,ang=Math.atan2(Z-z,X-x),w=d.width,hh=d.kind==='blindada'?3:2.2;if(d.kind==='vano'){hh=2.8;for(let t of [0,w])box(g,x+Math.cos(ang)*t,lev.y+hh/2,z+Math.sin(ang)*t,.10,hh,.23,trim,-ang);segment(g,d.segment,lev.y+hh,lev.height-hh,wall);return;}const hinge=new THREE.Group();hinge.position.set(x,lev.y,z);hinge.rotation.y=-ang;g.add(hinge);let leaf=new THREE.Group();hinge.add(leaf);box(leaf,w/2,hh/2,0,w-.06,hh,.09,d.kind==='madera'?wood:steel,0,false);box(leaf,w-.16,1.02,-.075,.08,.055,.09,trim,0,false);for(let t of [0,w])box(g,x+Math.cos(ang)*t,lev.y+hh/2,z+Math.sin(ang)*t,.11,hh,.25,trim,-ang);box(g,(x+X)/2,lev.y+hh+.06,(z+Z)/2,w+.12,.12,.25,trim,-ang);segment(g,d.segment,lev.y+hh+.12,Math.max(0,lev.height-hh-.12),wall);let sign=d.side==='S'||d.side==='W'?1:-1;doorObjects.push({d,lev:lev.id,leaf,angle:0,target:0,sign,ang,x,z,w,hh})}
+for(const lev of P.levels){let g=new THREE.Group();g.userData.batch=true;scene.add(g);groups.set(lev.id,g);surface(g,lev);for(const s of lev.walls){let h=lev.height; // lobby exterior walls between levels use stacked wall sections
+if(lev.id===0&&s[1]===28&&s[3]===28){let a=s[0],b=s[2],ws=P.lobbyWindows.filter(q=>q.x>=a&&q.x+q.w<=b);for(let q of ws){if(q.x>a){segment(g,[a,28,q.x,28],0,h,wall);segment(g,[a,28,q.x,28],0,.95,lower,.195)}segment(g,[q.x,28,q.x+q.w,28],0,.8,wall);segment(g,[q.x,28,q.x+q.w,28],3.5,h-3.5,wall);box(g,q.x+q.w/2,2.15,28,q.w,2.7,.06,glass);for(let xx of [q.x,q.x+q.w/2,q.x+q.w])box(g,xx,2.15,27.94,.07,2.7,.12,trim);for(let yy of [.8,2.15,3.5])box(g,q.x+q.w/2,yy,27.94,q.w,.07,.12,trim);a=q.x+q.w}if(b>a){segment(g,[a,28,b,28],0,h,wall);segment(g,[a,28,b,28],0,.95,lower,.195)}}else{segment(g,s,lev.y,h,lev.id===-1?concrete:wall);segment(g,s,lev.y,.95,lower,.195);segment(g,s,lev.y,.10,trim,.22)}}for(const d of lev.doors)addDoor(g,lev,d);if(lev.id===-1||lev.id===1)box(g,17,lev.y+lev.height+.1,14,34,.2,28,concrete);if(lev.id===0){box(g,17,4.1,29.2,5.4,.2,2.4,concrete);for(const r of P.stairs){for(let i=0;i<24;i++){let dep=r.d/24,z=r.z+r.d-(i+.5)*dep,ht=(i+1)*r.rise/24;box(g,r.x+r.w/2,ht/2,z,r.w,ht,dep,concrete)}for(let side of [r.x,r.x+r.w]){for(let i=0;i<9;i++){let z=r.z+r.d-i*r.d/8,y=(i/8)*r.rise;box(g,side,y+.48,z,.055,.96,.055,steel)}let len=Math.hypot(r.d,r.rise);let m=box(g,side, r.rise/2+.96,r.z+r.d/2,.06,.06,len,steel,0,false);m.rotation.x=Math.atan2(r.rise,r.d)}}}if(lev.id===1){let r=P.upperVoid;for(let s of [[r.x,r.z,r.x+r.w,r.z],[r.x,r.z+r.d,r.x+r.w,r.z+r.d],[r.x,r.z,r.x,r.z+r.d],[r.x+r.w,r.z,r.x+r.w,r.z+r.d]]){segment(g,s,lev.y+1.0,.07,steel,.07);railWalls.push(s);let [x,z,X,Z]=s;let n=Math.ceil(Math.hypot(X-x,Z-z)/.45);for(let i=0;i<=n;i++)box(g,x+(X-x)*i/n,lev.y+.5,z+(Z-z)*i/n,.035,1,.035,steel)}}// simple architectural luminaires, no extra dynamic lights
+for(let z of [4,12,21,26])for(let x of [10.3,23.7])box(g,x,lev.y+lev.height-.08,z,.35,.10,1.2,lightmat);
+}
+
+const props=P.lobbyFurniture, cab=P.elevator, lifts=new Map();
+const paper=mat(0xc6c2ad), fabric=mat(0x414e50), metal=mat(0x737c80), black=mat(0x17232c), plant=mat(0x43594a), red=mat(0x863c32), blue=mat(0x496276), screen=new THREE.MeshBasicMaterial({color:0x42616d});
+function sign(g,x,y,z,w,h,txt,rot=0,bg='#293945',fg='#cbd5d8'){let c=document.createElement('canvas');c.width=512;c.height=256;let ctx=c.getContext('2d');ctx.fillStyle=bg;ctx.fillRect(0,0,512,256);ctx.fillStyle=fg;ctx.font='bold 42px sans-serif';ctx.textAlign='center';txt.split('|').forEach((t,i)=>ctx.fillText(t,256,85+i*55,485));let t=new THREE.CanvasTexture(c);box(g,x,y,z,w,h,.025,new THREE.MeshBasicMaterial({map:t}),rot)}
+let g=groups.get(0);for(let p of props){let X=p.x+p.w/2,Z=p.z+p.d/2,W=p.w,D=p.d;
+if(p.name==='recepcion'){box(g,X,.54,Z,W,1.08,D,wood);box(g,X,1.12,Z,W+.05,.08,D+.05,wood);box(g,X,1.38,Z-.09,.53,.33,.07,black);box(g,X,1.38,Z-.14,.48,.28,.015,screen);box(g,X,1.18,Z+.19,.44,.035,.16,black);box(g,X+.85,1.17,Z,.28,.025,.35,paper);box(g,X-.85,1.19,Z,.23,.07,.16,black);sign(g,X,.66,Z+D/2+.015,1.15,.26,'RECEPCIÓN',0)}
+else if(p.name==='silla'){box(g,X,.46,Z,W,.1,D,fabric);box(g,X,.72,Z-D/2,.05+W,.48,.09,fabric);box(g,X,.23,Z,.09,.46,.09,steel)}
+else if(p.name.startsWith('banco')){let side=p.name.includes('oeste')?-1:1;box(g,X,.47,Z,W,.12,D,fabric);box(g,X+side*.28,.78,Z,.09,.62,D,fabric);for(let j of [-.85,0,.85])box(g,X,.23,Z+j,.48,.46,.06,steel);for(let j of [-.35,.35])box(g,X,.58,Z+j,W,.05,.035,steel);box(g,X,.55,Z+.65,.29,.02,.25,paper)}
+else if(p.name==='expendedora'){box(g,X,1,Z,W,2,D,steel);sign(g,X+.40,1.38,Z,.63,.85,'CAFÉ / BEBIDAS|ESTACIÓN 07',Math.PI/2,'#384e59');box(g,X+.40,.65,Z,.025,.16,.38,black)}
+else if(p.name==='telefono'){box(g,X,1.35,Z,W,.48,D,steel);box(g,X-.17,1.4,Z-.17,.08,.32,.1,black);box(g,X-.18,1.35,Z+.12,.025,.22,.24,metal)}
+else if(p.name.startsWith('radiador')){for(let i=0;i<14;i++)box(g,p.x+.07+i*(W-.14)/13,.39,Z,.08,.62,D,metal);box(g,X,.15,Z,W,.055,.07,steel)}
+else {box(g,X,.18,Z,W,.36,D,wood);for(let j=0;j<5;j++){box(g,X+Math.sin(j*2)*.12,.62+j*.055,Z+Math.cos(j*2)*.1,.12,.38,.045,plant,j*1.2)}}}
+// wall mounted details, no floor obstruction
+for(let z of [20.7,22.1]){sign(g,11.91,1.7,z,.92,.62,z<21?'SEMINARIOS|NOVIEMBRE':'INSTITUTO|ESTACIÓN 07',Math.PI/2,'#766e5d');sign(g,22.09,1.72,z,.82,.57,z<21?'DIRECTORIO|NIVELES 00 / 01':'HISTORIA|DEL INSTITUTO',-Math.PI/2,'#3e4548')}
+for(let xx of [12.0,22.0]){box(g,xx,1.05,22.95,.15,.48,.18,red);box(g,xx,2.5,26,.18,.13,.28,steel);box(g,xx,.34,22.5,.22,.5,.22,steel)}
+sign(g,17,2.8,9.62,.62,.62,'21:09',0,'#b9b9a9','#29333a');for(let xx of [13,21])box(g,xx,3.85,25,.3,.12,.65,lightmat);
+// Lobby finish: details attached to existing surfaces, no new floor obstacles.
+finish(metal,'metal');finish(fabric,'fabric');
+const brass=mat(0x8c7959), pale=mat(0xb5b4a5), rubber=mat(0x25282a);
+let reception=props.find(p=>p.name==='recepcion');
+if(reception){let X=reception.x+reception.w/2,Z=reception.z+reception.d/2,W=reception.w,D=reception.d;for(let i=0;i<3;i++){let xx=X-W/2+W*(i+.5)/3;box(g,xx,.56,Z+D/2+.008,W/3-.09,.70,.025,wood);for(let yy of [.23,.89])box(g,xx,yy,Z+D/2+.025,W/3-.09,.025,.025,brass)}box(g,X,.11,Z+D/2+.012,W,.11,.035,trim);box(g,X,1.21,Z-.09,.25,.07,.18,black);box(g,X,1.29,Z-.09,.045,.18,.05,black);for(let i=0;i<5;i++)box(g,X+.67,1.19+i*.009,Z+.08,.29,.009,.21,paper,i*.04);box(g,X-.55,1.24,Z+.04,.085,.12,.085,pale);}
+for(let z of [20.7,22.1]){for(let side of [0,1]){let xx=side?22.075:11.925;let rot=side?-Math.PI/2:Math.PI/2;for(let yy of [1.39,2.01])box(g,xx,yy,z,.98,.035,.045,wood,rot);for(let zz of [z-.48,z+.48])box(g,xx,1.70,zz,.035,.65,.045,wood,rot);}}
+// Individual window frames and sills, surface-mounted.
+for(let q of P.lobbyWindows){box(g,q.x+q.w/2,.78,27.83,q.w+.12,.10,.28,concrete);for(let xx of [q.x,q.x+q.w])box(g,xx,2.15,27.88,.10,2.7,.13,wood);}
+for(let id of [-1,0]){let g=groups.get(id), y=P.levels.find(l=>l.id===id).y,X=cab.x,Z=cab.z,W=cab.w,D=cab.d,H=cab.height;box(g,X+.06,y+H/2,Z+D/2,.12,H,D,steel);box(g,X+W-.06,y+H/2,Z+D/2,.12,H,D,steel);box(g,X+W/2,y+H/2,Z+.06,W,H,.12,steel);box(g,X+W/2,y+H,Z+D/2,W,.12,D,steel);box(g,X+W/2,y+.025,Z+D/2,W,.05,D,metal);box(g,X+W/2,y+H-.09,Z+D/2,.75,.08,.22,lightmat);for(let xx of [X+.24,X+W-.24])box(g,xx,y+H/2,Z+D,.48,H,.12,steel);let a=box(g,X+.85,y+1.15,Z+D,.7,2.3,.10,metal,0,false),b=box(g,X+1.55,y+1.15,Z+D,.7,2.3,.10,metal,0,false);sign(g,X+W/2,y+2.48,Z+D+.08,1.4,.25,'ASCENSOR / '+(id===0?'00':'-01'));sign(g,X+W+.20,y+1.25,Z+D+.02,.22,.38,'E|LLAMAR');sign(g,X+W-.15,y+1.25,Z+1.4,.20,.4,'E|'+(id===0?'-01':'00'),-Math.PI/2);// Recessed panel seams, kick plates, handrails, overhead mechanism and door trim.
+for(let zz of [Z+.42,Z+1.23,Z+2.04])for(let xx of [X+.125,X+W-.125])box(g,xx,y+H/2,zz,.018,H-.25,.022,trim);
+for(let xx of [X+.13,X+W-.13]){box(g,xx,y+.18,Z+D/2,.045,.24,D-.18,trim);box(g,xx+(xx<X+W/2?.055:-.055),y+1.02,Z+D/2,.07,.065,D-.45,metal);for(let zz of [Z+.35,Z+D-.35])box(g,xx,y+1.02,zz,.13,.07,.07,metal);}
+for(let xx of [X+.22,X+W-.22])box(g,xx,y+1.22,Z+D+.075,.10,2.44,.17,trim);
+box(g,X+W/2,y+2.37,Z+D+.075,1.62,.14,.18,trim);
+box(g,X+W/2,y+.035,Z+D+.04,1.4,.045,.20,metal);
+for(let j=0;j<10;j++)box(g,X+.53+j*.14,y+.06,Z+D+.04,.025,.008,.19,trim);
+for(let j=0;j<9;j++)box(g,X+.3+j*.22,y+H-.14,Z+.30,.12,.025,.16,trim);
+for(let xx of [X+.30,X+W-.30])box(g,xx,y+H-.12,Z+D/2,.13,.055,D-.3,lightmat);
+box(g,X+W+.20,y+1.25,Z+D+.005,.28,.46,.06,trim);
+// Door detailing is parented to the moving leaves, so it follows the animation.
+for(let leaf of [a,b]){for(let xx of [-.46,.46]){let q=new THREE.Mesh(unit,trim);q.position.set(xx,0,.53);q.scale.set(.025,.96,.10);leaf.add(q)}let q=new THREE.Mesh(unit,trim);q.position.set(0,-.43,.53);q.scale.set(.94,.075,.10);leaf.add(q)}
+lifts.set(id,{a,b,open:0,target:0})}
+
+for(const b of batches.values()){let m=new THREE.InstancedMesh(unit,b.m,b.matrices.length);b.matrices.forEach((a,i)=>m.setMatrixAt(i,a));m.computeBoundingSphere();b.parent.add(m)}
+let travel=0,travelTo=0;let x=17,z=29.3,feet=0,v=0,base=0,yaw=0,pitch=0,keys={},running=false,last=0,lastRender=0,grounded=true,showPlan=false,flash=false;const radius=.25;function current(){return base===-1?-1:feet>3.85?1:0}function pointSeg(px,pz,s){let [a,b,c,d]=s,dx=c-a,dz=d-b,t=Math.max(0,Math.min(1,((px-a)*dx+(pz-b)*dz)/(dx*dx+dz*dz)));return Math.hypot(px-a-t*dx,pz-b-t*dz)}function blocked(px,pz){let l=P.levels.find(l=>l.id===current());if(px<radius||px>34-radius||pz<radius||pz>(base===-1||current()===1?28:30.4)-radius)return true;if(current()===0&&feet<1.1&&props.some(p=>px>p.x-radius&&px<p.x+p.w+radius&&pz>p.z-radius&&pz<p.z+p.d+radius))return true;if(current()<=0){let X=cab.x,Z=cab.z,W=cab.w,D=cab.d;let walls=[[X,Z,X+W,Z],[X,Z,X,Z+D],[X+W,Z,X+W,Z+D],[X,Z+D,X+.5,Z+D],[X+W-.5,Z+D,X+W,Z+D]];if(lifts.get(current()).open<.95)walls.push([X+.5,Z+D,X+W-.5,Z+D]);if(walls.some(s=>pointSeg(px,pz,s)<radius+.06))return true;}if(l.walls.some(s=>pointSeg(px,pz,s)<radius+.09))return true;if(current()===1&&railWalls.some(s=>pointSeg(px,pz,s)<radius+.035))return true;for(let o of doorObjects)if(o.lev===l.id){let theta=o.ang-o.angle;let s=[o.x,o.z,o.x+o.w*Math.cos(theta),o.z+o.w*Math.sin(theta)];if(pointSeg(px,pz,s)<radius+.05)return true}return false}
+function support(px,pz){if(base===-1)return -8.8;let r=P.stairs.find(r=>inRect(px,pz,r));if(r){let h=(r.z+r.d-pz)/r.d*r.rise;if(feet>=h-.35)return h;return 0}if(feet>=3.85&&!holes.some(r=>inRect(px,pz,r)))return 4.2;return 0}
+function resize(){let cap=$('quality').value==='low'?540:900;let scale=Math.min(1,cap/innerWidth,cap*.75/innerHeight);renderer.setSize(Math.round(innerWidth*scale),Math.round(innerHeight*scale),false);renderer.domElement.style.width=innerWidth+'px';renderer.domElement.style.height=innerHeight+'px';camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}resize();window.addEventListener('resize',resize);$('quality').onchange=resize;
+function lock(){renderer.domElement.requestPointerLock?.()}$('start').onclick=()=>{$('menu').style.display='none';running=true;lock()};renderer.domElement.onclick=()=>{if(running)lock()};document.addEventListener('mousemove',e=>{if(document.pointerLockElement===renderer.domElement){yaw-=e.movementX*.0023;pitch=Math.max(-1.35,Math.min(1.35,pitch-e.movementY*.0023))}});window.addEventListener('blur',()=>keys={});function targetDoor(){let best=null,bd=1.9;for(let o of doorObjects){if(o.lev!==current())continue;let cx=(o.d.segment[0]+o.d.segment[2])/2,cz=(o.d.segment[1]+o.d.segment[3])/2,dx=cx-x,dz=cz-z,dd=Math.hypot(dx,dz);if(dd<bd&&(-Math.sin(yaw)*dx-Math.cos(yaw)*dz)/Math.max(.01,dd)>.35){best=o;bd=dd}}return best}function insideCab(){return current()<=0&&x>cab.x+.18&&x<cab.x+cab.w-.18&&z>cab.z+.18&&z<cab.z+cab.d-.18}function elevatorNear(){return current()<=0&&Math.hypot(x-(cab.x+cab.w/2),z-(cab.z+cab.d))<1.65&&z>=cab.z+cab.d-.15}function liftAction(){let l=lifts.get(current());if(insideCab()){travel=4;travelTo=base===-1?0:-1;l.target=0;v=0;return true}if(elevatorNear()){l.target=1;return true}return false}document.addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.repeat)return;if(e.code==='KeyM'){showPlan=!showPlan;$('plan').style.display=showPlan?'block':'none'}if(e.code==='KeyL'){flash=!flash;torch.visible=flash}if(e.code==='KeyE'||e.code==='KeyQ'){if(travel)return;if(e.code==='KeyE'&&liftAction())return;let o=targetDoor();if(o){o.target=Math.abs(o.target)>.1?0:o.sign*(e.code==='KeyQ'?.55:Math.PI/2)}}if(e.code==='Space'&&grounded){v=4.8;grounded=false}});document.addEventListener('keyup',e=>keys[e.code]=false);
+function plan(){let l=P.levels.find(l=>l.id===current());let s=`<small>${l.name} · metros</small><svg viewBox="-1 -1 36 33" xmlns="http://www.w3.org/2000/svg"><rect width="34" height="28" fill="#485969"/>`;for(let r of l.rooms)s+=`<rect x="${r.x}" y="${r.z}" width="${r.w}" height="${r.d}" fill="#293946"/><text x="${r.x+r.w/2}" y="${r.z+r.d/2}" fill="#d0dce4" font-size=".61" text-anchor="middle">${r.name}</text>`;if(l.id===1){let r=P.upperVoid;s+=`<rect x="${r.x}" y="${r.z}" width="${r.w}" height="${r.d}" fill="#0b131c" stroke="#8fa8ba" stroke-width=".07"/><text x="${r.x+r.w/2}" y="${r.z+r.d/2}" fill="#b7c8d6" font-size=".65" text-anchor="middle">VACÍO</text>`;}for(let w of l.walls)s+=`<path d="M${w[0]} ${w[1]} L${w[2]} ${w[3]}" stroke="#a6bbc9" stroke-width=".13"/>`;for(let d of l.doors)s+=`<path d="M${d.segment[0]} ${d.segment[1]} L${d.segment[2]} ${d.segment[3]}" stroke="${d.kind==='vano'?'#92c5b6':'#d2b48d'}" stroke-width=".17"/>`;s+=`<circle cx="${x}" cy="${z}" r=".28" fill="#a2e4c6"/></svg>`;$('plan').innerHTML=s}
+let frames=0,stamp=performance.now();function loop(now){requestAnimationFrame(loop);if(!running){last=now;return}if(now-lastRender<32)return;lastRender=now;let dt=Math.min(.065,(now-last)/1000||.033);last=now;yaw+=((keys.ArrowLeft?1:0)-(keys.ArrowRight?1:0))*dt*1.5;pitch=Math.max(-1.3,Math.min(1.3,pitch+((keys.ArrowUp?1:0)-(keys.ArrowDown?1:0))*dt));let f=(keys.KeyW?1:0)-(keys.KeyS?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0),speed=(keys.ShiftLeft?4.6:keys.ControlLeft?1.6:2.8)*dt/Math.max(1,Math.hypot(f,s)),dx=(-Math.sin(yaw)*f+Math.cos(yaw)*s)*speed,dz=(-Math.cos(yaw)*f-Math.sin(yaw)*s)*speed;if(travel){dx=dz=0;travel=Math.max(0,travel-dt);if(!travel){base=travelTo;feet=base===-1?-8.8:0;x=cab.x+cab.w/2;z=cab.z+cab.d/2;v=0;grounded=true;lifts.get(base).target=1}}for(let [id,l] of lifts){l.open+=Math.sign(l.target-l.open)*Math.min(Math.abs(l.target-l.open),dt*1.3);l.a.position.x=cab.x+.85-.69*l.open;l.b.position.x=cab.x+1.55+.69*l.open}let prev=feet;if(!blocked(x+dx,z))x+=dx;if(!blocked(x,z+dz))z+=dz;let ground=support(x,z);if(grounded&&ground>=feet-.25&&ground<=feet+.35){feet=ground;v=0}else{v-=9.81*dt;feet+=v*dt;if(feet<=ground&&v<=0){feet=ground;v=0;grounded=true}else grounded=false}for(let o of doorObjects){let delta=o.target-o.angle;if(Math.abs(delta)>.001){let next=o.angle+Math.sign(delta)*Math.min(Math.abs(delta),dt*(Math.abs(o.target)<.7?.65:1.8));let th=o.ang-next;if(o.lev!==current()||pointSeg(x,z,[o.x,o.z,o.x+o.w*Math.cos(th),o.z+o.w*Math.sin(th)])>radius+.07){o.angle=next;o.leaf.rotation.y=next}}}for(let [id,g] of groups)g.visible=base===-1?id===-1:id>=0;camera.position.set(x,feet+(keys.ControlLeft?1.1:1.65),z);camera.rotation.set(pitch,yaw,0);let o=targetDoor();$('hint').textContent=travel?'ASCENSOR EN MOVIMIENTO…':insideCab()?'E · '+(base===-1?'Subir a planta baja':'Bajar al subterráneo'):elevatorNear()?'E · llamar / abrir ascensor':o?'E · '+(o.target?'Cerrar ':'Abrir ')+o.d.name+'  |  Q · entreabrir':'';$('level').textContent='NIVEL '+(current()===-1?'−01':current()===1?'01':'00');if(showPlan&&frames%3===0)plan();renderer.render(scene,camera);frames++;if(now-stamp>1000){$('fps').textContent=Math.round(frames*1000/(now-stamp))+' FPS';frames=0;stamp=now}}requestAnimationFrame(loop);
+</script></html>
