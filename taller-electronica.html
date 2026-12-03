@@ -81,7 +81,7 @@ const profile=new T.Shape();profile.moveTo(-.11,.025);profile.lineTo(.11,.025);p
 for(let i=0;i<4;i++)for(let j=0;j<3;j++){let z=-.046+i*.028,x=.018+j*.027;round(phone,x,.079-z*.24,z,.022,.014,.021,.003,keyAlt);let p=label; // legend plane rotated to face the sloped top
 const cv=document.createElement('canvas');cv.width=cv.height=64;let a=cv.getContext('2d');a.fillStyle='#858b7d';a.fillRect(0,0,64,64);a.fillStyle='#17221c';a.font='bold 40px monospace';a.textAlign='center';a.fillText('123456789*0#'[i*3+j],32,47);let t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;let l=mesh(phone,new T.PlaneGeometry(.016,.016),new T.MeshBasicMaterial({map:t}),x,.088-z*.24,z);l.rotation.x=-Math.PI/2+.24;l.castShadow=false;}
 round(hand,-.065,.115,0,.055,.043,.19,.019,absDark);for(let z of [-.076,.076]){round(hand,-.065,.098,z,.064,.044,.05,.012,absDark);for(let j=0;j<4;j++)block(hand,-.081+j*.01,.074,z,.004,.002,.027,dark);}
-const spiral=[];for(let i=0;i<=144;i++){let u=i/144,a=u*22*Math.PI;spiral.push([-.102-.09*u,.038+Math.sin(a)*.008,.088+.027*u+Math.cos(a)*.008]);}mesh(phone,new T.TubeGeometry(new T.CatmullRomCurve3(spiral),144,.0025,6,false),black,0,0,0);
+const spiral=[];for(let i=0;i<=144;i++){let u=i/144,a=u*22*Math.PI;spiral.push([-.102-.09*u,.038+Math.sin(a)*.008,.088+.027*u+Math.cos(a)*.008]);}mesh(phone,new T.TubeGeometry(new T.CatmullRomCurve3(spiral.map(p=>new T.Vector3(...p))),144,.0025,6,false),black,0,0,0);
 label(phone,.045,.065,.112,.064,.015,'EXT 204');
 // Table for inspection uses the approved wood and metric geometry.
 const table=new T.Group();scene.add(table);round(table,0,.755,0,1.45,.045,.75,.009,wood);
