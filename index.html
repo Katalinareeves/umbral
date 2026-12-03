@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UMBRAL 30 — Oficina científica G1</title><style>*{box-sizing:border-box}body{margin:0;background:#0d141d;color:#d9e4ed;font:14px system-ui;overflow:hidden}canvas{display:block}#ui{position:absolute;inset:0;pointer-events:none;padding:18px}#hud{display:flex;justify-content:space-between;font:12px monospace}#cross{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:white}#hint{position:absolute;top:55%;width:100%;text-align:center;left:0;text-shadow:0 1px 5px black}#menu{position:absolute;inset:0;display:grid;place-items:center;background:#0c1520f2;z-index:5}#menu>div{max-width:580px;padding:30px}h1{font-size:55px;font-weight:300;letter-spacing:.22em;margin:10px 0}button,select{background:#223746;color:#e5edf5;border:1px solid #71899d;padding:12px;font:inherit;cursor:pointer}#plan{position:absolute;right:18px;top:45px;width:min(400px,90vw);background:#101a24eF;border:1px solid #667e91;padding:12px;display:none;pointer-events:auto}#plan svg{width:100%;display:block}#note{line-height:1.65;color:#afc0cf}#error{color:#f0a490}</style><div id="menu"><div><small>ESTACIÓN 07 / RECONSTRUCCIÓN</small><h1>UMBRAL</h1><p>Reconstrucción 30 · Iluminación y desgaste G1. <span id="assetsStatus">Preparando recursos…</span></p><p id="note">WASD caminar · mouse mirar · espacio saltar · Shift correr · Ctrl agacharse · E abrir/cerrar · Q apertura gradual · M plano · L linterna. Ascensor: E frente a la botonera exterior o dentro de la cabina.</p><select id="quality"><option value="low">Ligera · 720 px</option><option value="medium">Media · 900 px</option></select> <button id="start">Entrar</button><details><summary>Importar modelo GLB local (opcional)</summary><select id="localTarget"><option>telefono</option><option>banco oeste</option><option>banco este</option><option>planta oeste</option><option>planta este</option></select><input id="localModel" type="file" accept=".glb"></details><p id="error"></p></div></div><div id="ui"><div id="hud"><span id="level">NIVEL 00</span><span id="assetHud"></span><span id="fps"></span></div><div id="cross"></div><div id="hint"></div><div id="plan"></div></div><script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UMBRAL 31 — Administración y seguridad</title><style>*{box-sizing:border-box}body{margin:0;background:#0d141d;color:#d9e4ed;font:14px system-ui;overflow:hidden}canvas{display:block}#ui{position:absolute;inset:0;pointer-events:none;padding:18px}#hud{display:flex;justify-content:space-between;font:12px monospace}#cross{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:white}#hint{position:absolute;top:55%;width:100%;text-align:center;left:0;text-shadow:0 1px 5px black}#menu{position:absolute;inset:0;display:grid;place-items:center;background:#0c1520f2;z-index:5}#menu>div{max-width:580px;padding:30px}h1{font-size:55px;font-weight:300;letter-spacing:.22em;margin:10px 0}button,select{background:#223746;color:#e5edf5;border:1px solid #71899d;padding:12px;font:inherit;cursor:pointer}#plan{position:absolute;right:18px;top:45px;width:min(400px,90vw);background:#101a24eF;border:1px solid #667e91;padding:12px;display:none;pointer-events:auto}#plan svg{width:100%;display:block}#note{line-height:1.65;color:#afc0cf}#error{color:#f0a490}</style><div id="menu"><div><small>ESTACIÓN 07 / RECONSTRUCCIÓN</small><h1>UMBRAL</h1><p>Reconstrucción 31 · Administración y seguridad. <span id="assetsStatus">Preparando recursos…</span></p><p id="note">WASD caminar · mouse mirar · espacio saltar · Shift correr · Ctrl agacharse · E abrir/cerrar · Q apertura gradual · M plano · L linterna. Ascensor: E frente a la botonera exterior o dentro de la cabina.</p><select id="quality"><option value="low">Ligera · 720 px</option><option value="medium">Media · 900 px</option></select> <button id="start">Entrar</button><details><summary>Importar modelo GLB local (opcional)</summary><select id="localTarget"><option>telefono</option><option>banco oeste</option><option>banco este</option><option>planta oeste</option><option>planta este</option></select><input id="localModel" type="file" accept=".glb"></details><p id="error"></p></div></div><div id="ui"><div id="hud"><span id="level">NIVEL 00</span><span id="assetHud"></span><span id="fps"></span></div><div id="cross"></div><div id="hint"></div><div id="plan"></div></div><script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>
 const P={
   "version": "20",
   "units": "m",
@@ -1571,7 +1571,15 @@ const c=document.createElement('canvas');c.width=c.height=512;const ctx=c.getCon
 ctx.fillStyle=kind==='tile'?'#a7a5a0':'#b4b2ad';ctx.fillRect(0,0,512,512);
 for(let i=0;i<180;i++){let x=rnd()*512,y=rnd()*512,r=12+rnd()*95;let gr=ctx.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,rnd()>.5?'rgba(45,40,33,.13)':'rgba(255,250,235,.14)');gr.addColorStop(1,'rgba(120,120,120,0)');ctx.fillStyle=gr;ctx.fillRect(x-r,y-r,r*2,r*2)}
 for(let i=0;i<35000;i++){let v=55+Math.floor(rnd()*190);ctx.fillStyle=`rgba(${v},${v},${v},${kind==='tile'?.55:.22})`;ctx.fillRect(rnd()*512,rnd()*512,kind==='wood'?1+rnd()*3:1+rnd()*4,kind==='wood'?15+rnd()*100:kind==='metal'?1:1+rnd()*4)}
-if(kind==='tile'){ctx.strokeStyle='#454744';ctx.lineWidth=5;ctx.strokeRect(2,2,508,508);ctx.strokeStyle='#c9c6bb';ctx.lineWidth=2;ctx.strokeRect(6,6,500,500)}
+if(kind==='tile'){
+ ctx.fillStyle='#655f54';ctx.fillRect(0,0,512,5);ctx.fillRect(0,0,5,512);
+ ctx.fillStyle='#b9b5a6';ctx.fillRect(6,7,506,2);ctx.fillRect(7,6,2,506);
+ for(let i=0;i<48;i++){let x=12+rnd()*488,y=12+rnd()*488;ctx.strokeStyle='rgba(45,40,34,.14)';ctx.lineWidth=.5+rnd()*1.7;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(rnd()-.5)*45,y+(rnd()-.5)*17);ctx.stroke();}
+ for(let i=0;i<17;i++){let x=rnd()*512,y=rnd()*512;ctx.fillStyle='rgba(77,67,51,.16)';ctx.fillRect(x,y,3+rnd()*10,2+rnd()*5);}
+}else if(kind==='plaster'||kind==='paint'||kind==='concrete'){
+ for(let i=0;i<110;i++){let x=rnd()*512,y=rnd()*512,rr=1+rnd()*9;ctx.fillStyle='rgba(66,58,45,.12)';ctx.beginPath();ctx.ellipse(x,y,rr,rr*(.4+rnd()),0,0,Math.PI*2);ctx.fill();}
+ for(let i=0;i<22;i++){let x=rnd()*512,y=rnd()*512;ctx.strokeStyle='rgba(57,48,37,.12)';ctx.lineWidth=.7+rnd();ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+4-rnd()*8,y+6+rnd()*32);ctx.stroke();}
+}
 const tex=new THREE.CanvasTexture(c);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.anisotropy=4;
 m.onBeforeCompile=sh=>{sh.uniforms.finishMap={value:tex};sh.vertexShader='varying vec3 vFinish; varying vec3 vFinishN;\n'+sh.vertexShader;sh.vertexShader=sh.vertexShader.replace('#include <worldpos_vertex>',`#include <worldpos_vertex>
 vec4 fp=vec4(transformed,1.0);vec3 fn=normal;
@@ -1581,7 +1589,10 @@ fp=instanceMatrix*fp;fn=mat3(instanceMatrix)*fn;
 vFinish=(modelMatrix*fp).xyz;vFinishN=normalize(mat3(modelMatrix)*fn);`);
 sh.fragmentShader='uniform sampler2D finishMap; varying vec3 vFinish; varying vec3 vFinishN;\n'+sh.fragmentShader;
 sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-vec3 nn=abs(normalize(vFinishN));vec2 uvF=nn.y>0.5?vFinish.xz:(nn.x>nn.z?vFinish.zy:vFinish.xy);float grain=texture2D(finishMap,uvF*${kind==='tile'?'1.6667':kind==='wood'?'0.7':'0.65'}).r;diffuseColor.rgb*=0.38+grain*0.95;`);
+vec3 nn=abs(normalize(vFinishN));vec2 uvF=nn.y>0.5?vFinish.xz:(nn.x>nn.z?vFinish.zy:vFinish.xy);float grain=texture2D(finishMap,uvF*${kind==='tile'?'1.6667':kind==='wood'?'0.7':'0.65'}).r;float mottling=sin(uvF.x*2.31+sin(uvF.y*1.73))*sin(uvF.y*3.17+sin(uvF.x*.91));
+float broadWear=sin(uvF.x*7.1+uvF.y*3.8)*sin(uvF.y*5.3-uvF.x*2.7);
+float edgeDirt=nn.y<0.5 ? (1.0-smoothstep(.10,.85,mod(max(vFinish.y+8.8,0.),4.2))) : 0.0;
+diffuseColor.rgb*=(0.40+grain*0.94)*(0.93+.095*mottling+.035*broadWear-.11*edgeDirt);`);
 sh.fragmentShader=sh.fragmentShader.replace('#include <opaque_fragment>',`vec3 p=vFinish;float lobby=step(11.7,p.x)*step(p.x,22.3)*step(9.5,p.z)*step(p.z,28.1)*step(-.2,p.y)*step(p.y,8.0);
 float windowGlow=exp(-length((p-vec3(17.,2.,27.))*vec3(.20,.25,.30))*1.8);
 float deskGlow=exp(-length((p-vec3(17.,1.5,16.))*vec3(.55,.65,.43))*1.6);
@@ -1589,7 +1600,7 @@ float stairGlow=exp(-length((p-vec3(17.,5.5,11.))*vec3(.22,.4,.32))*1.7);
 vec3 baked=vec3(.18,.32,.50)*windowGlow+vec3(.42,.27,.13)*deskGlow+vec3(.13,.25,.39)*stairGlow;
 float baseShade=mix(.68,1.,smoothstep(0.,.7,mod(max(p.y,0.),4.2)));
 outgoingLight=outgoingLight*baseShade+diffuseColor.rgb*baked*lobby*2.1;
-#include <opaque_fragment>`);};m.customProgramCacheKey=()=>kind+'13';return m;}
+#include <opaque_fragment>`);};m.customProgramCacheKey=()=>kind+'31';return m;}
 finish(wall,'plaster');finish(lower,'paint');finish(floor,'tile');finish(concrete,'concrete');finish(steel,'metal');finish(wood,'wood');finish(trim,'metal');
 const unit=new THREE.BoxGeometry(1,1,1);const batches=new Map();let dynamic=[];function box(parent,x,y,z,w,h,d,m,rot=0,inst=true){if(w<=0||h<=0||d<=0)return;let mesh=new THREE.Mesh(unit,m);mesh.position.set(x,y,z);mesh.scale.set(w,h,d);mesh.rotation.y=rot;if(inst&&parent.userData.batch){let key=parent.uuid+m.uuid;let b=batches.get(key);if(!b){b={parent,m,matrices:[]};batches.set(key,b)}mesh.updateMatrix();b.matrices.push(mesh.matrix.clone())}else parent.add(mesh);return mesh}
 const glass=new THREE.MeshBasicMaterial({color:0x779bb5});const groups=new Map();const doorObjects=[];const railWalls=[];function inRect(x,z,r){return x>r.x&&x<r.x+r.w&&z>r.z&&z<r.z+r.d}const holes=[P.upperVoid,...P.stairs];function surface(g,lev){let y=lev.y;if(lev.id!==1){box(g,17,y-.12,14,34,.24,28,lev.id===-1?concrete:floor);if(lev.id===0)box(g,17,y-.12,29.2,5.4,.24,2.4,floor)}else{let xs=[0,34,...holes.flatMap(r=>[r.x,r.x+r.w])].sort((a,b)=>a-b),zs=[0,28,...holes.flatMap(r=>[r.z,r.z+r.d])].sort((a,b)=>a-b);for(let i=0;i<xs.length-1;i++)for(let j=0;j<zs.length-1;j++){let x=(xs[i]+xs[i+1])/2,z=(zs[j]+zs[j+1])/2;if(!holes.some(r=>inRect(x,z,r)))box(g,x,y-.12,z,xs[i+1]-xs[i],.24,zs[j+1]-zs[j],floor)}}}
@@ -2314,12 +2325,36 @@ for(const l of P.levels)for(const r of l.rooms){
    workstation(left?1.05:w-1.05,2.2,face);workstation(left?1.05:w-1.05,d-2.2,face);
    a('books',left?4.65:w-4.65,1.65);a('chair',left?4.65:w-4.65,2.65,Math.PI);
    a('shelves',outer,d/2,face);a('cabinet',w/2,.65,0);a('cabinet',w/2,d-.65,Math.PI);board();break;
- case 'G2': case 'U2':
+ case 'G2': {
+   // Administration: east entry at z=5. Reception/admin stations north and south,
+   // filing along west wall, meeting/reading table away from entry.
+   workstation(1.15,2.0,Math.PI/2);
+   workstation(1.15,7.9,Math.PI/2);
+   for(const zz of [3.8,4.5,5.2,5.9])a('cabinet',.43,zz,Math.PI/2);
+   for(const xx of [3.0,4.5])a('shelves',xx,.37,0);
+   a('books',4.55,2.7,0);a('chair',4.55,3.6,Math.PI);
+   a('books',4.55,7.35,Math.PI);a('chair',4.55,6.45,0);
+   a('board',6.4,.22,0,true,1,false);
+   a('chalkboard',6.3,9.76,Math.PI,true,1,false);
+   a('coat',7.55,9.0);a('plant',7.7,.85);a('bin',2.55,8.7);
+   break;
+ }
+ case 'U2':
    workstation(left?1.05:w-1.05,2.65,face);a('cabinet',w/2,.65,0);side('cabinet',4.8);
    side('cabinet',d-1.2);a('books',w/2,d-2.1,Math.PI);a('chair',w/2,d-3.25,0);board();break;
- case 'G5':
-   workstation(left?1.05:w-1.05,2.2,face);side('cabinet',1.3);side('deskphone',3.2);
-   a('console',w/2,d-2,Math.PI);board('board');break;
+ case 'G5': {
+   // Security: west entry, clear route through the middle, monitoring at rear wall.
+   workstation(7.55,2.0,-Math.PI/2);
+   workstation(7.55,7.85,-Math.PI/2);
+   a('console',4.6,1.2,0);a('chair',4.6,2.38,Math.PI);
+   a('console',4.6,8.8,Math.PI);a('chair',4.6,7.62,0);
+   for(const xx of [1.2,1.85,2.5])a('cabinet',xx,.45,0);
+   for(const zz of [3.7,5.05,6.4])a('labRack',8.2,zz,-Math.PI/2);
+   a('board',2.2,9.75,Math.PI,true,1,false);
+   a('coat',.75,8.8);a('bin',6.3,2.0);
+   a('fire',.18,6.6,Math.PI/2,true,1,false);
+   break;
+ }
  case 'U5':
    workstation(w/2,2.0,0);side('labRack',1.4);side('scope',3.3);
    a('console',w/2,d-2,Math.PI);board();break;
@@ -2406,6 +2441,32 @@ g1Cold.position.set(4.4,3.52,12.6);g1Warm.position.set(1.5,1.20,10.2);scene.add(
  for(const z of [9.35,11.55,14.45,16.65]){box(fx,.19,.55,z,.09,.10,.13,casing,0,false);box(fx,.16,.45,z,.04,.2,.04,cable,0,false);}
  fx.name='G1 baked realism details';
 }
+// Shared contact decals and wear for the individually dressed administrative rooms.
+// Geometry, textures and materials are reused; no additional realtime lights.
+{
+ const sc=document.createElement('canvas');sc.width=sc.height=128;const q=sc.getContext('2d');
+ const grad=q.createRadialGradient(64,64,3,64,64,63);grad.addColorStop(0,'rgba(21,18,13,.60)');grad.addColorStop(.5,'rgba(21,18,13,.39)');grad.addColorStop(1,'rgba(21,18,13,0)');q.fillStyle=grad;q.fillRect(0,0,128,128);
+ const sm=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2});
+ const geo=new THREE.PlaneGeometry(1,1),dummy=new THREE.Object3D();
+ const wc=document.createElement('canvas');wc.width=1024;wc.height=512;const w=wc.getContext('2d');let seed=380;
+ const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
+ for(let i=0;i<105;i++){let x=rnd()*1024,y=350+rnd()*160,rx=9+rnd()*70;const a=w.createRadialGradient(x,y,1,x,y,rx);a.addColorStop(0,'rgba(65,48,30,.24)');a.addColorStop(1,'rgba(65,48,30,0)');w.fillStyle=a;w.fillRect(x-rx,y-rx,rx*2,rx*2);}
+ for(let i=0;i<40;i++){let x=rnd()*1024,y=15+rnd()*480;w.strokeStyle='rgba(49,40,31,.15)';w.lineWidth=1+rnd()*1.5;w.beginPath();w.moveTo(x,y);w.lineTo(x+(rnd()-.5)*12,y+8+rnd()*36);w.stroke();}
+ const wm=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(wc),transparent:true,depthWrite:false});
+ for(const r of P.levels.find(l=>l.id===0).rooms.filter(r=>['G2','G5'].includes(r.id))){
+  const g=groups.get(0),fx=new THREE.Group();g.add(fx);
+  const solids=placed.filter(p=>p.solid&&p.level===0&&p.root.position.x>r.x&&p.root.position.x<r.x+r.w&&p.root.position.z>r.z&&p.root.position.z<r.z+r.d);
+  if(solids.length){const sh=new THREE.InstancedMesh(geo,sm,solids.length);solids.forEach((p,i)=>{const b=p.bounds,c=b.getCenter(new THREE.Vector3());dummy.position.set(c.x,.015,c.z);dummy.rotation.set(-Math.PI/2,0,0);dummy.scale.set(Math.max(.55,(b.max.x-b.min.x)*1.3),Math.max(.55,(b.max.z-b.min.z)*1.4),1);dummy.updateMatrix();sh.setMatrixAt(i,dummy.matrix);});sh.computeBoundingSphere();fx.add(sh);}
+  const decal=(x,z,w,h,rot)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),wm);m.position.set(x,1.92,z);m.rotation.y=rot;fx.add(m);};
+  decal(r.x+r.w/2,r.z+.113,r.w-.3,3.75,0);decal(r.x+r.w/2,r.z+r.d-.113,r.w-.3,3.75,Math.PI);
+  decal(r.id==='G2'?r.x+.113:r.x+r.w-.113,r.z+r.d/2,r.d-.3,3.75,r.id==='G2'?Math.PI/2:-Math.PI/2);
+  const notices=r.id==='G2'?['REGISTRO DE PERSONAL|ACCESO AUTORIZADO','ARCHIVO / CIRCULARES|ESTACIÓN 07']:['CONTROL DE ACCESO|TURNO 03','REGISTRO DE INCIDENTES|NO BORRAR LAS GRABACIONES'];
+  sign(g,r.x+r.w/2,r.id==='G2'?2.18:2.15,r.z+.14,1.8,.75,notices[0]);
+  sign(g,r.x+r.w/2,2.15,r.z+r.d-.14,1.8,.75,notices[1],Math.PI);
+  const casing=mat(0x777a76),diffuser=new THREE.MeshBasicMaterial({color:0xe3e8dd});
+  for(const xx of [2.6,6.2])for(const zz of [2.4,7.6]){box(fx,r.x+xx,4.07,r.z+zz,1.55,.12,.36,casing,0,false);box(fx,r.x+xx,3.995,r.z+zz,1.43,.035,.27,diffuser,0,false);}
+ }
+}
 // Ceiling panels, visible fixtures and functional room signs.
 for(const l of P.levels)for(const r of l.rooms){
  if(['GL','UL','GS','US','B5'].includes(r.id))continue;
@@ -2446,7 +2507,11 @@ function lock(){renderer.domElement.requestPointerLock?.()}$('start').onclick=()
 function plan(){let l=P.levels.find(l=>l.id===current());let s=`<small>${l.name} · metros</small><svg viewBox="-1 -1 36 33" xmlns="http://www.w3.org/2000/svg"><rect width="34" height="28" fill="#485969"/>`;for(let r of l.rooms)s+=`<rect x="${r.x}" y="${r.z}" width="${r.w}" height="${r.d}" fill="#293946"/><text x="${r.x+r.w/2}" y="${r.z+r.d/2}" fill="#d0dce4" font-size=".61" text-anchor="middle">${r.name}</text>`;if(l.id===1){let r=P.upperVoid;s+=`<rect x="${r.x}" y="${r.z}" width="${r.w}" height="${r.d}" fill="#0b131c" stroke="#8fa8ba" stroke-width=".07"/><text x="${r.x+r.w/2}" y="${r.z+r.d/2}" fill="#b7c8d6" font-size=".65" text-anchor="middle">VACÍO</text>`;}for(let w of l.walls)s+=`<path d="M${w[0]} ${w[1]} L${w[2]} ${w[3]}" stroke="#a6bbc9" stroke-width=".13"/>`;for(let d of l.doors)s+=`<path d="M${d.segment[0]} ${d.segment[1]} L${d.segment[2]} ${d.segment[3]}" stroke="${d.kind==='vano'?'#92c5b6':'#d2b48d'}" stroke-width=".17"/>`;s+=`<circle cx="${x}" cy="${z}" r=".28" fill="#a2e4c6"/></svg>`;$('plan').innerHTML=s}
 let frames=0,stamp=performance.now();function loop(now){requestAnimationFrame(loop);if(!running){last=now;return}if(now-lastRender<32)return;lastRender=now;let dt=Math.min(.15,(now-last)/1000||.033);last=now;yaw+=((keys.ArrowLeft?1:0)-(keys.ArrowRight?1:0))*dt*1.5;pitch=Math.max(-1.3,Math.min(1.3,pitch+((keys.ArrowUp?1:0)-(keys.ArrowDown?1:0))*dt));let f=(keys.KeyW?1:0)-(keys.KeyS?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0),speed=(keys.ShiftLeft?4.6:keys.ControlLeft?1.6:2.8)*dt/Math.max(1,Math.hypot(f,s)),dx=(-Math.sin(yaw)*f+Math.cos(yaw)*s)*speed,dz=(-Math.cos(yaw)*f-Math.sin(yaw)*s)*speed;if(travel){dx=dz=0;travel=Math.max(0,travel-dt);if(!travel){base=travelTo;feet=base===-1?-8.8:0;x=cab.x+cab.w/2;z=cab.z+cab.d/2;v=0;grounded=true;lifts.get(base).target=1}}for(let [id,l] of lifts){l.open+=Math.sign(l.target-l.open)*Math.min(Math.abs(l.target-l.open),dt*1.3);l.a.position.x=cab.x+.85-.69*l.open;l.b.position.x=cab.x+1.55+.69*l.open}let prev=feet;let steps=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.12));for(let j=0;j<steps;j++){if(!blocked(x+dx/steps,z))x+=dx/steps;if(!blocked(x,z+dz/steps))z+=dz/steps;}let ground=support(x,z);if(grounded&&ground>=feet-.25&&ground<=feet+.35){feet=ground;v=0}else{v-=9.81*dt;feet+=v*dt;if(feet<=ground&&v<=0){feet=ground;v=0;grounded=true}else grounded=false}for(let o of doorObjects){let delta=o.target-o.angle;if(Math.abs(delta)>.001){let next=o.angle+Math.sign(delta)*Math.min(Math.abs(delta),dt*(Math.abs(o.target)<.7?.65:1.8));let th=o.ang-next;if(o.lev!==current()||pointSeg(x,z,[o.x,o.z,o.x+o.w*Math.cos(th),o.z+o.w*Math.sin(th)])>radius+.07){o.angle=next;o.leaf.rotation.y=next}}}for(let [id,g] of groups)g.visible=base===-1?id===-1:id>=0;camera.position.set(x,feet+(keys.ControlLeft?1.1:1.65),z);camera.rotation.set(pitch,yaw,0);let o=targetDoor();$('hint').textContent=travel?'ASCENSOR EN MOVIMIENTO…':insideCab()?'E · '+(base===-1?'Subir a planta baja':'Bajar al subterráneo'):elevatorNear()?'E · llamar / abrir ascensor':o?'E · '+(o.target?'Cerrar ':'Abrir ')+o.d.name+'  |  Q · entreabrir':'';$('level').textContent='NIVEL '+(current()===-1?'−01':current()===1?'01':'00');if(showPlan&&frames%10===0)plan();const inG1=base===0&&current()===0&&x<8.5&&z>8.25&&z<17.75;
 // Smooth local lighting blend; no shadow maps or postprocessing.
-const blend=inG1?Math.min(1,(8.5-x)/1.2):0;ambient.intensity=1.65-.83*blend;sun.intensity=1.25-.91*blend;renderer.toneMappingExposure=1.08-.08*blend;g1Cold.intensity=9*blend;g1Warm.intensity=2.8*blend;g1Cold.position.z=Math.max(10.4,Math.min(15.6,z));g1Warm.position.z=z<13?9.35:16.65;
+const activeOffice=base===0&&current()===0?P.levels.find(l=>l.id===0).rooms.find(r=>['G1','G2','G5'].includes(r.id)&&inRect(x,z,r)):null;
+const depth=activeOffice?(activeOffice.id==='G5'?x-activeOffice.x:activeOffice.x+activeOffice.w-x):0;
+const blend=Math.max(0,Math.min(1,depth/1.5));ambient.intensity=1.65-.83*blend;sun.intensity=1.25-.91*blend;renderer.toneMappingExposure=1.08-.08*blend;
+g1Cold.intensity=9*blend;g1Warm.intensity=2.8*blend;
+if(activeOffice){const r=activeOffice;g1Cold.position.set(r.x+r.w/2,3.52,Math.max(r.z+2.4,Math.min(r.z+r.d-2.4,z)));g1Warm.position.set(r.id==='G5'?r.x+r.w-1.5:r.x+1.5,1.2,z<r.z+r.d/2?r.z+1.35:r.z+r.d-1.35);}
 for(const p of placed){const dist=Math.hypot(p.root.position.x-x,p.root.position.z-z);p.root.visible=(base===-1?p.level===-1:p.level>=0)&&dist<12&&(!inG1||(p.level===0&&p.root.position.x<9.5&&p.root.position.z>7.5&&p.root.position.z<18.5)||x>6.7);}
 for(const c of staticCells.values())c.group.visible=(base===-1?c.level===-1:c.level>=0)&&Math.hypot(c.x-x,c.z-z)<15&&(!inG1||(c.level===0&&c.x<10&&c.z>=6&&c.z<=18)||x>6.7);renderer.render(scene,camera);frames++;if(now-stamp>1000){$('fps').textContent=Math.round(frames*1000/(now-stamp))+' FPS · '+renderer.info.render.calls+' llamadas · '+Math.round(renderer.info.render.triangles/1000)+'k tris';frames=0;stamp=now}}requestAnimationFrame(loop);
 </script></html>
