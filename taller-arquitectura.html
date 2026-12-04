@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UMBRAL / Taller de arquitectura 03</title><style>
 *{box-sizing:border-box}body{margin:0;background:#151817;color:#d9d9d1;font:14px system-ui}canvas{display:block}#view{position:fixed;inset:0 310px 0 0}aside{position:fixed;right:0;top:0;bottom:0;width:310px;background:#202421;padding:20px;overflow:auto;border-left:1px solid #42483e}h1{font-size:22px;margin:8px 0}small,p{color:#a5aca0;line-height:1.5}label{display:block;margin:18px 0 6px}select,button,input{width:100%;accent-color:#a5b69b}select,button{background:#343b34;color:#e1e4da;border:1px solid #596254;padding:9px;border-radius:4px}button{margin-top:8px;cursor:pointer}a{color:#bdcbb0}#stats{position:absolute;left:16px;bottom:16px;color:#eee;background:#161a17b0;padding:7px} @media(max-width:700px){#view{inset:0 0 44% 0}aside{top:56%;width:100%;border:0}}
-</style><div id="view"><div id="stats"></div></div><aside><small>ESTACIÓN 07 / LABORATORIO VISUAL</small><h1>Arquitectura · 03</h1><p>Puertas y ascensor a escala real. Inspecciona marcos, cerraduras, bisagras y mecanismos.</p><label>Modelo</label><select id="model"><option value="0">07 · Puerta de oficina</option><option value="1">08 · Puerta de seguridad</option><option value="2">09 · Ascensor industrial</option></select><p id="dimensions"></p><button id="detail">Inspeccionar detalle</button><button id="action">Abrir / mover mecanismo</button><label>Muro</label><select id="wall"><option value="0">Yeso pintado marfil</option><option value="1" selected>Pintura institucional verde gris</option><option value="2">Hormigón encofrado</option></select><label>Piso</label><select id="floor"><option value="0">Terrazo gris moteado</option><option value="1">Baldosa vinílica antigua</option><option value="2">Hormigón alisado</option></select><label>Desgaste <output id="wearN">17%</output></label><input id="wear" type="range" min="0" max="100" value="17"><label>Luz</label><select id="light"><option value="0">Fluorescente neutro</option><option value="1" selected>Luz cálida lateral</option><option value="2">Luz rasante de inspección</option></select><label>Vista</label><button id="room">Vista general</button><button id="close">Primer plano</button><button id="copy">Copiar evaluación</button><p>Arrastra para orbitar · rueda para acercar. Los controles modifican la escena 3D real.</p><a href="./">Volver al juego (sin cambios)</a></aside><script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>window.addEventListener("error",function(e){const p=document.getElementById("stats");if(p)p.textContent="Error del taller: "+e.message;});</script><script>
+</style><div id="view"><div id="stats"></div></div><aside><small>ESTACIÓN 07 / LABORATORIO VISUAL</small><h1>Arquitectura · 03 / V2</h1><p>Puertas y ascensor a escala real. Inspecciona marcos, cerraduras, bisagras y mecanismos.</p><label>Modelo</label><select id="model"><option value="0">07 · Puerta de oficina</option><option value="1">08 · Puerta de seguridad</option><option value="2">09 · Ascensor industrial</option></select><p id="dimensions"></p><button id="detail">Inspeccionar detalle</button><button id="action">Abrir / mover mecanismo</button><label>Muro</label><select id="wall"><option value="0">Yeso pintado marfil</option><option value="1" selected>Pintura institucional verde gris</option><option value="2">Hormigón encofrado</option></select><label>Piso</label><select id="floor"><option value="0">Terrazo gris moteado</option><option value="1">Baldosa vinílica antigua</option><option value="2">Hormigón alisado</option></select><label>Desgaste <output id="wearN">17%</output></label><input id="wear" type="range" min="0" max="100" value="17"><label>Luz</label><select id="light"><option value="0">Fluorescente neutro</option><option value="1" selected>Luz cálida lateral</option><option value="2">Luz rasante de inspección</option></select><label>Vista</label><button id="room">Vista general</button><button id="close">Primer plano</button><button id="copy">Copiar evaluación</button><p>Arrastra para orbitar · rueda para acercar. Los controles modifican la escena 3D real.</p><a href="./">Volver al juego (sin cambios)</a></aside><script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>window.addEventListener("error",function(e){const p=document.getElementById("stats");if(p)p.textContent="Error del taller: "+e.message;});</script><script>
 (function(){
 "use strict";
 const T=THREE,$=id=>document.getElementById(id),v=$('view'),renderer=new T.WebGLRenderer({antialias:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.outputColorSpace=T.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;v.prepend(renderer.domElement);const scene=new T.Scene();scene.background=new T.Color(0x252b29);const cam=new T.PerspectiveCamera(55,1,.05,40);const ambient=new T.HemisphereLight(0xd9e0df,0x70665a,1.35);scene.add(ambient);const key=new T.SpotLight(0xe8f0ff,55,16,1.05,.7,1.6);key.position.set(2.3,3.1,1.7);key.target.position.set(0,1,0);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.near=.2;key.shadow.camera.far=12;key.shadow.bias=-.0004;key.shadow.normalBias=.012;scene.add(key,key.target);const fill=new T.DirectionalLight(0xd8ddd0,.7);fill.position.set(3,5,4);scene.add(fill);
@@ -40,12 +40,45 @@ function frame(g,w,h){for(const x of [-w/2-.035,w/2+.035]){round(g,x,h/2,0,.075,
 function lever(g,x,y,z,side){round(g,x,y,z,.042,.145,.012,.004,polishedMetal);tube(g,[x,y,z],[x,y,z+side*.055],.009,polishedMetal);tube(g,[x,y,z+side*.055],[x-.105,y,z+side*.055],.011,polishedMetal);for(const yy of [y-.055,y+.055]){let q=mesh(g,new T.CylinderGeometry(.003,.003,.003,12),dark,x,yy,z+side*.008);q.rotation.x=Math.PI/2;}let q=mesh(g,new T.CylinderGeometry(.009,.009,.005,16),brass,x,y-.038,z+side*.009);q.rotation.x=Math.PI/2;}
 function makeDoor(g,metal=false){const w=metal?1.02:.92,h=2.10;frame(g,w,h);const hinge=new T.Group();hinge.position.set(-w/2,.016,.008);g.add(hinge);const leaf=new T.Group();leaf.position.x=w/2;hinge.add(leaf);const mat=metal?leafMetal:wood;
 if(metal){round(leaf,0,h/2,0,w-.012,h-.025,.052,.006,mat);for(let side of [-1,1]){round(leaf,0,.25,side*.028,w-.075,.39,.008,.002,steel);round(leaf,0,1.52,side*.029,.23,.35,.008,.002,frameMat);round(leaf,0,1.52,side*.035,.192,.31,.007,.003,frost);}}
-else {const ww=w-.012;for(let x of [-ww/2+.115,ww/2-.115])round(leaf,x,h/2,0,.23,h-.025,.046,.004,mat);round(leaf,0,.50,0,ww-.46,.975,.046,.004,mat);round(leaf,0,1.11,0,ww-.46,.245,.046,.004,mat);round(leaf,0,1.98,0,ww-.46,.22,.046,.004,mat);for(let x of [-.218,.218])round(leaf,x,1.56,0,.025,.65,.052,.003,edge);for(let yy of [1.24,1.88])round(leaf,0,yy,0,.45,.025,.052,.003,edge);round(leaf,0,1.56,0,.423,.61,.015,.003,frost);}
+else {
+ const ww=w-.012;
+ // Real timber veneer: UVs normalized to physical dimensions on each face.
+ const timberCanvas=document.createElement('canvas');timberCanvas.width=512;timberCanvas.height=1024;
+ const c=timberCanvas.getContext('2d');let seed=739;const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
+ c.fillStyle='#796650';c.fillRect(0,0,512,1024);
+ for(let i=0;i<180;i++){let x=rnd()*512,sw=1+rnd()*6;c.strokeStyle=i%2?'rgba(51,35,23,.14)':'rgba(178,153,114,.16)';c.lineWidth=sw;c.beginPath();c.moveTo(x,0);for(let y=32;y<=1024;y+=32)c.lineTo(x+Math.sin(y*.006+i)*3+Math.sin(y*.019+i)*1.5,y);c.stroke();}
+ for(let i=0;i<6500;i++){let x=rnd()*512,y=rnd()*1024;c.fillStyle='rgba(40,31,21,.07)';c.fillRect(x,y,.6+rnd(),2+rnd()*9);}
+ const tex=new T.CanvasTexture(timberCanvas);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
+ const timber=new T.MeshStandardMaterial({map:tex,bumpMap:tex,bumpScale:.0015,roughness:.83});
+ function timberPart(x,y,w,h,d){let o=round(leaf,x,y,0,w,h,d,.003,timber);let p=o.geometry.attributes.position,u=o.geometry.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,(p.getX(i)+x+.46)/.92,(p.getY(i)+y)/2.1);u.needsUpdate=true;return o;}
+ // Continuous bottom panel, joined stiles and rails, genuine open window.
+ for(let x of [-ww/2+.105,ww/2-.105])timberPart(x,1.045,.21,2.07,.046);
+ timberPart(0,.578,ww-.42,1.136,.046);timberPart(0,1.958,ww-.42,.244,.046);
+ const innerW=ww-.42,innerH=.680,cy=1.48;
+ const bead=surface(0x554638,.81);
+ for(const side of [-1,1]){
+  for(const x of [-innerW/2+.012,innerW/2-.012])round(leaf,x,cy,side*.024,.024,innerH,.012,.002,bead);
+  for(const y of [cy-innerH/2+.012,cy+innerH/2-.012])round(leaf,0,y,side*.024,innerW,.024,.012,.002,bead);
+ }
+ // Clear lightly tinted glass: not opaque frost and no fake image.
+ const clearGlass=new T.MeshPhysicalMaterial({color:0xc3d2cc,transparent:true,opacity:.12,roughness:.12,metalness:0,clearcoat:1,clearcoatRoughness:.09,side:T.DoubleSide,depthWrite:false});
+ const pane=mesh(leaf,new T.PlaneGeometry(innerW-.039,innerH-.039),clearGlass,0,cy,0);pane.castShadow=false;pane.receiveShadow=false;pane.renderOrder=4;
+ // Thin diagonal reflection, transparent and unobtrusive.
+ const gl=new T.MeshBasicMaterial({color:0xe4eee4,transparent:true,opacity:.055,depthWrite:false,side:T.DoubleSide});const highlight=mesh(leaf,new T.PlaneGeometry(.025,.54),gl,-.12,cy,.001);highlight.rotation.z=-.22;highlight.castShadow=false;highlight.renderOrder=5;
+ for(const side of [-1,1]){round(leaf,0,.13,side*.025,ww-.055,.18,.006,.002,steel);}
+}
+
 for(const side of [-1,1])lever(leaf,w/2-.11,1.02,side*.028,side);
 for(const y of [.23,1.04,1.88]){tube(hinge,[0,y-.043,.038],[0,y+.043,.038],.012,polishedMetal);block(hinge,.033,y,.03,.064,.071,.006,steel);block(g,-w/2-.035,y,.029,.06,.071,.006,steel);}
 label(leaf,0,metal?1.19:.86,.033,.15,.038,metal?'ACCESO 07':'G-01');
 return hinge;}
 const hingeA=makeDoor(door),hingeB=makeDoor(security,true);
+const behind=new T.Group();door.add(behind);
+block(behind,0,.74,-.92,1.24,.045,.48,wood);
+for(const x of [-.55,.55])for(const z of [-1.11,-.73])block(behind,x,.36,z,.038,.72,.038,steel);
+for(const x of [-.58,.58])block(behind,x,1.48,-1.54,.045,1.0,.035,steel);
+for(const y of [1.10,1.48,1.84]){block(behind,0,y,-1.54,1.2,.035,.26,wood);for(let j=0;j<10;j++){let h=.17+(j%4)*.025;block(behind,-.51+j*.107,y+.025+h/2,-1.53,.075,h,.16,[paper,paint,edge][j%3]);}}
+
 // Industrial lift: cabin with interior cladding, door tracks and two moving leaves.
 const cabinW=2.05,cabinD=1.65,cabinH=2.25;
 round(lift,0,.045,-.75,cabinW,.09,cabinD,.008,steel);
@@ -63,7 +96,7 @@ for(let i=0;i<3;i++){let q=mesh(lift,new T.CylinderGeometry(.018,.018,.008,18),i
 label(lift,.87,1.46,.109,.115,.039,'00');
 label(lift,0,2.20,.08,.22,.042,'ASCENSOR 02');
 tube(lift,[-.87,.92,-1.50],[.87,.92,-1.50],.023,polishedMetal);
-let selected=0,open=false;const dims=['0,92 × 2,10 m · madera y vidrio traslúcido','1,02 × 2,10 m · chapa de acero','Cabina 2,05 × 1,65 × 2,25 m · puertas correderas'];
+let selected=0,open=false;const dims=['0,92 × 2,10 m · madera y vidrio transparente','1,02 × 2,10 m · chapa de acero','Cabina 2,05 × 1,65 × 2,25 m · puertas correderas'];
 function showModel(){selected=+$('model').value;open=false;hingeA.rotation.y=hingeB.rotation.y=0;panels[0].position.x=-.3375;panels[1].position.x=.3375;models.forEach((m,i)=>{m.visible=i===selected;});$('dimensions').textContent=dims[selected];$('action').textContent=selected===2?'Abrir puertas del ascensor':'Abrir puerta';}
 function focus(close=false){target.set(close&&selected!==2?.31:0,close?1.05:1.15,0);radius=close?1.05:selected===2?4.3:3.8;theta=.35;phi=.12;camera();}
 $('model').onchange=()=>{showModel();focus();};$('action').onclick=()=>{open=!open;if(selected===0)hingeA.rotation.y=open?-Math.PI*.46:0;else if(selected===1)hingeB.rotation.y=open?-Math.PI*.46:0;else {panels[0].position.x=open?-.99:-.3375;panels[1].position.x=open?.99:.3375;} $('action').textContent=open?'Cerrar':selected===2?'Abrir puertas del ascensor':'Abrir puerta';};$('detail').onclick=()=>focus(true);showModel();
