@@ -48,7 +48,7 @@ block(cabDrawer,0,1.07,.08,.40,.014,.48,steel);for(let x of [-.20,.20])block(cab
 let lock=mesh(cabinet,new T.CylinderGeometry(.012,.012,.005,16),polishedMetal,.16,1.25,.35);lock.rotation.x=Math.PI/2;block(cabinet,.16,1.25,.354,.003,.011,.002,dark);
 
 return {officeDesk:desk,chair,cabinet};})();
-const electronicsV9=(()=>{const T=THREE;const models=[new T.Group(),new T.Group(),new T.Group()];
+function createElectronics(renderer){const T=THREE;const models=[new T.Group(),new T.Group(),new T.Group()];
 function surface(color,rough=.75,metal=0){return new T.MeshStandardMaterial({color,roughness:rough,metalness:metal});}
 function woodMaterial(){const c=document.createElement('canvas');c.width=1024;c.height=512;let a=c.getContext('2d'),seed=821;const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296; a.fillStyle='#514333';a.fillRect(0,0,1024,512);for(let i=0;i<1800;i++){let y=rnd()*512,x=rnd()*1024;a.strokeStyle=i%3?'rgba(29,18,9,.23)':'rgba(185,159,119,.20)';a.lineWidth=.4+rnd()*2;a.beginPath();a.moveTo(x,y);a.bezierCurveTo(x+80,y+3,x+150,y-5,x+300+rnd()*300,y+1);a.stroke();}const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;return new T.MeshStandardMaterial({map:tex,bumpMap:tex,bumpScale:.003,roughness:.78,metalness:0});}
 function fabricMaterial(){let c=document.createElement('canvas');c.width=c.height=256;let a=c.getContext('2d');a.fillStyle='#35453e';a.fillRect(0,0,256,256);for(let i=0;i<256;i+=3){a.fillStyle='rgba(200,210,192,.13)';a.fillRect(i,0,1,256);a.fillStyle='rgba(15,23,17,.18)';a.fillRect(0,i,256,1);}let t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return new T.MeshStandardMaterial({map:t,bumpMap:t,bumpScale:.003,roughness:1});}
@@ -223,7 +223,7 @@ const lead= new T.Group();phone.add(lead);
 function updateLead(lift){while(lead.children.length){let o=lead.children.pop();o.geometry.dispose();}cable(lead,[cord[cord.length-1],[-.14,.025,.17],[-.10,.06+lift*.4,.12],[-.057,.095+lift,.089]],.003);}
 updateLead(0);
 
-return {crt:pc,keyboard:kb,deskphone:phone};})();
+return {crt:pc,keyboard:kb,deskphone:phone};}
 
 
-export { approvedTextures, officeV3, electronicsV9 };
+export { approvedTextures, officeV3, createElectronics };
