@@ -1,9 +1,10 @@
 import * as THREE from 'three';
-import {approvedTextures,officeV3,electronicsV9} from './models/corte.js';
+import {approvedTextures,officeV3,createElectronics} from './models/corte.js?v=2';
 import {debug,resolution} from './config.js';
 
 const $=id=>document.getElementById(id),T=THREE;
 const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'low-power'});renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.outputColorSpace=T.SRGBColorSpace;document.body.prepend(renderer.domElement);
+const electronicsV9=createElectronics(renderer);
 const scene=new T.Scene();scene.background=new T.Color(0x090e0e);scene.fog=new T.Fog(0x0c1314,10,26);const camera=new T.PerspectiveCamera(66,innerWidth/innerHeight,.045,35);camera.rotation.order='YXZ';scene.add(camera);
 const ambient=new T.HemisphereLight(0xd2dcd5,0x414139,.77);scene.add(ambient);const lamp=new T.SpotLight(0xe2efff,0,13,.48,.55,1.7);camera.add(lamp,lamp.target);lamp.target.position.z=-5;
 const roomGroups=[],walls=[],solid=[],interact=[],doors=[],lights=[];let stage=0,activeRoom=0,flash=false,paused=true,started=false,looked=false,anomaly=false,elapsed=0;
