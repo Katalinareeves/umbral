@@ -1,16 +1,17 @@
 import * as THREE from 'three';
 import {approvedTextures,officeV3,createElectronics} from './models/corte.js?v=2';
 import {debug,resolution} from './config.js';
+import {addStationVisuals} from './visuals.js';
 
 const $=id=>document.getElementById(id),T=THREE;
-const renderer=new T.WebGLRenderer({antialias:false,powerPreference:'low-power'});renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.outputColorSpace=T.SRGBColorSpace;document.body.prepend(renderer.domElement);
+const renderer=new T.WebGLRenderer({antialias:false,powerPreference:'low-power'});renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;renderer.outputColorSpace=T.SRGBColorSpace;document.body.prepend(renderer.domElement);
 const electronicsV9=createElectronics(renderer);
-const scene=new T.Scene();scene.background=new T.Color(0x090e0e);scene.fog=new T.Fog(0x0c1314,10,26);const camera=new T.PerspectiveCamera(66,innerWidth/innerHeight,.045,35);camera.rotation.order='YXZ';scene.add(camera);
-const ambient=new T.HemisphereLight(0xd2dcd5,0x414139,.77);scene.add(ambient);const lamp=new T.SpotLight(0xe2efff,0,13,.48,.55,1.7);camera.add(lamp,lamp.target);lamp.target.position.z=-5;
+const scene=new T.Scene();scene.background=new T.Color(0x090e0e);scene.fog=new T.Fog(0x111715,12,29);const camera=new T.PerspectiveCamera(66,innerWidth/innerHeight,.045,35);camera.rotation.order='YXZ';scene.add(camera);
+const ambient=new T.HemisphereLight(0xdfe5df,0x514e45,.92);scene.add(ambient);const lamp=new T.SpotLight(0xe2efff,0,13,.48,.55,1.7);camera.add(lamp,lamp.target);lamp.target.position.z=-5;
 const roomGroups=[],walls=[],solid=[],interact=[],doors=[],lights=[];let stage=0,activeRoom=0,flash=false,paused=true,started=false,looked=false,anomaly=false,elapsed=0;
 const boxGeo=new T.BoxGeometry(1,1,1);function mat(c,r=.85,m=0){return new T.MeshStandardMaterial({color:c,roughness:r,metalness:m})}
 const lower=mat(0x56665c),trim=mat(0x3e4742),ceiling=mat(0x666a61),metal=mat(0x444d48,.57,.35),wood=mat(0x5e4a35),black=mat(0x1e2724),ivory=mat(0xadae9f),red=mat(0x693d35);
-function wallMaterial(w,h,kind='wall'){const source=approvedTextures[kind],map=source.map.clone(),bump=source.bump.clone();map.repeat.set(w*(kind==='floor'?2:1),h*(kind==='floor'?2:1));bump.repeat.copy(map.repeat);map.needsUpdate=bump.needsUpdate=true;return new T.MeshStandardMaterial({map,bumpMap:bump,bumpScale:kind==='floor'?.002:.004,roughness:.94});}
+function wallMaterial(w,h,kind='wall'){const source=approvedTextures[kind],map=source.map.clone(),bump=source.bump.clone();map.repeat.set(w*(kind==='floor'?2:1),h*(kind==='floor'?2:1));bump.repeat.copy(map.repeat);map.needsUpdate=bump.needsUpdate=true;return new T.MeshStandardMaterial({map,bumpMap:bump,bumpScale:kind==='floor'?.0012:.0018,roughness:.91});}
 function box(g,x,y,z,w,h,d,m){const o=new T.Mesh(boxGeo,m);o.position.set(x,y,z);o.scale.set(w,h,d);g.add(o);return o;}
 function plane(g,x,y,z,w,h,m,ry=0,rx=0){const o=new T.Mesh(new T.PlaneGeometry(w,h),m);o.position.set(x,y,z);o.rotation.set(rx,ry,0);g.add(o);return o}
 function tube(g,a,b,r,m){const v=new T.Vector3(...b).sub(new T.Vector3(...a));let o=new T.Mesh(new T.CylinderGeometry(r,r,v.length(),10),m);o.position.set(...a).addScaledVector(v,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());g.add(o);return o}
@@ -25,7 +26,7 @@ for(let zz=r.z0+1.3;zz<r.z1-.5;zz+=3.3){box(g,0,2.92,zz,1.20,.12,.29,metal);box(
 tube(g,[-r.w/2+.12,2.76,r.z0+.12],[-r.w/2+.12,2.76,r.z1-.12],.022,metal);for(let zz=r.z0+.5;zz<r.z1;zz+=1.4)box(g,-r.w/2+.1,2.76,zz,.07,.08,.045,trim);
 const light=new T.PointLight(i===2?0xb6d2c9:0xffe1b5,0,7,1.65);light.position.set(0,2.64,z);scene.add(light);lights.push(light);
 label(g,.97,2.25,r.z0+.10,.55,.23,[r.name,'ESTACIÓN 07']);}
-// door geometry and line-segment collision, no whole-room boxes.
+// Architectural detailing, practical luminaires and administration-room dressing.\naddStationVisuals({scene,rooms,roomGroups,lights});\n\n// door geometry and line-segment collision, no whole-room boxes.
 for(let i=0;i<rooms.length-1;i++){let z=rooms[i].z1,g=roomGroups[i],hinge=new T.Group();hinge.position.set(-.52,0,z);g.add(hinge);box(hinge,.51,1.08,0,1.02,2.16,.07,i<2?wood:metal);box(hinge,.88,1.01,-.065,.12,.04,.05,ivory);box(hinge,.88,1.01,.065,.12,.04,.05,ivory);const door={hinge,z,angle:0,target:0,i};doors.push(door);interact.push({x:0,z,y:1.1,r:1.55,kind:'door',door,label:()=>door.target?'Cerrar puerta':'Abrir puerta'});}
 function place(g,src,x,z,rot=0,scale=1,y=0,collision=true){const obj=src.clone(true);obj.scale.setScalar(scale);obj.rotation.y=rot;let b=new T.Box3().setFromObject(obj);obj.position.set(x-(b.min.x+b.max.x)/2,y-b.min.y,z-(b.min.z+b.max.z)/2);g.add(obj);obj.updateMatrixWorld(true);b=new T.Box3().setFromObject(obj);if(collision){solid.push({x0:b.min.x,x1:b.max.x,z0:b.min.z,z1:b.max.z});shadow(g,x,z,(b.max.x-b.min.x)*1.35,(b.max.z-b.min.z)*1.5);}return obj}
 const g0=roomGroups[0],g1=roomGroups[1],g2=roomGroups[2],g3=roomGroups[3],g4=roomGroups[4],g5=roomGroups[5];
